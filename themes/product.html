@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impulse — The Vela Shirt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#2A3743',
+            cream: '#EDEBE7',
+            peach: '#FDDACA',
+            blush: '#FFC7AB',
+            tide: '#3C6E7B',
+            mist: '#E8EDF2'
+          },
+          fontFamily: {
+            sans: ['Jost', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            logo: ['"Playfair Display"', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .container-site { margin-inline: auto; width: 100%; max-width: 1520px; padding-inline: 1rem; }
+    @media (min-width: 768px) { .container-site { padding-inline: 1.5rem; } }
+    @media (min-width: 1024px) { .container-site { padding-inline: 2.5rem; } }
+
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    #siteHeader { transition: box-shadow .25s ease; }
+    #siteHeader.is-stuck { box-shadow: 0 6px 20px rgba(42, 55, 67, .06); }
+    #siteHeader.is-stuck .utility-bar { display: none; }
+    #siteHeader .nav-bar > div { transition: height .25s ease; }
+    @media (min-width: 1024px) { #siteHeader.is-stuck .nav-bar > div { height: 70px; } }
+    @media (max-width: 1023px) { #siteHeader.is-stuck .announcement-bar { display: none; } }
+  </style>
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+      </symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M6 8h12l-1.2 12.5H7.2L6 8Z"></path><path d="M9 10V6.5a3 3 0 0 1 6 0V10"></path>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M3.5 7h17"></path><path d="M3.5 12h17"></path><path d="M3.5 17h11"></path>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M6 6l12 12"></path><path d="M18 6 6 18"></path>
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+      <symbol id="i-envelope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="5" width="19" height="14" rx="1"></rect><path d="m3 6 9 7 9-7"></path>
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"></circle>
+      </symbol>
+      <symbol id="i-threads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21c-4.4 0-8-3.6-8-9s3.6-9 8-9 8 3.6 8 9c0 4.3-2.3 6.9-5.4 6.9-2.1 0-3.5-1.4-3.5-3.3 0-2.1 1.7-3.7 3.9-3.7 2.5 0 4.1 1.7 4.1 4.3"></path>
+      </symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.2V10H7.6v3h2.7v8h3.2Z"></path>
+      </symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 8.1a2.8 2.8 0 0 0-2-2C17.8 5.6 12 5.6 12 5.6s-5.8 0-7.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .5 3.9 2.8 2.8 0 0 0 2 2c1.7.5 7.5.5 7.5.5s5.8 0 7.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.5-3.9Z"></path>
+        <path d="m10 15 5-3-5-3v6Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+      <symbol id="i-pinterest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.5 21c.9-2.5 1.7-5.9 1.7-8.3 0-1.5.8-2.6 2.1-2.6 1.2 0 2 1 2 2.3 0 1.6-1 2.9-2.4 2.9-.8 0-1.4-.6-1.2-1.4"></path>
+      </symbol>
+      <symbol id="i-tiktok" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M16.2 3c.4 2.3 1.9 3.9 4.3 4.1v3a7.3 7.3 0 0 1-4.3-1.4v6.2a5.7 5.7 0 1 1-5-5.7v3.1a2.6 2.6 0 1 0 1.9 2.6V3h3.1Z"></path>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 4c-7.5.4-13 3.6-13 9.2 0 3.3 2.4 5.8 5.6 5.8C18.4 19 20 12.5 20 4Z"></path>
+        <path d="M4 21c1.8-4.8 5.3-8.2 10-10"></path>
+      </symbol>
+      <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="8" width="19" height="8" rx="1"></rect>
+        <path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"></path>
+      </symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path><path d="M11 8v6M8 11h6"></path>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.9L17.7 3Zm-1.1 16.2h1.7L7.5 4.7H5.7l10.9 14.5Z"></path>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+        <path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 2.9 1.1-6.3-4.6-4.5 6.4-.9L12 2.8Z"></path>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header id="siteHeader" class="sticky top-0 z-40 bg-white text-ink">
+    <div class="announcement-bar bg-cream">
+      <div class="container-site py-2.5 lg:py-2">
+        <p class="text-center text-[11px] leading-5 tracking-[0.16em] lg:hidden">
+          <span class="block font-medium uppercase">Free shipping</span>
+          <span class="block text-[12px] tracking-normal">On all orders over $100</span>
+        </p>
+        <p class="hidden text-center text-[11px] tracking-[0.12em] lg:block">
+          <span class="font-medium uppercase tracking-[0.16em]">Free shipping</span>
+          <span class="ml-2">On all orders over $100</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="utility-bar hidden lg:block">
+      <div class="container-site flex h-[34px] items-center justify-between text-[12px]">
+        <nav class="flex items-center gap-6" aria-label="Utility">
+          <a href="#" class="transition-opacity hover:opacity-70">Sustainability</a>
+          <a href="#" class="transition-opacity hover:opacity-70">Garment Care</a>
+          <a href="#" class="transition-opacity hover:opacity-70">Find a Store</a>
+          <a href="#" class="transition-opacity hover:opacity-70">Customer Care</a>
+        </nav>
+        <div class="flex items-center gap-5">
+          <div class="flex items-center gap-3.5">
+            <a href="#" aria-label="Instagram" class="transition-opacity hover:opacity-70"><svg class="h-3.5 w-3.5"><use href="#i-instagram"/></svg></a>
+            <a href="#" aria-label="Threads" class="transition-opacity hover:opacity-70"><svg class="h-3.5 w-3.5"><use href="#i-threads"/></svg></a>
+            <a href="#" aria-label="Facebook" class="transition-opacity hover:opacity-70"><svg class="h-3.5 w-3.5"><use href="#i-facebook"/></svg></a>
+            <a href="#" aria-label="YouTube" class="transition-opacity hover:opacity-70"><svg class="h-3.5 w-3.5"><use href="#i-youtube"/></svg></a>
+            <a href="#" aria-label="Pinterest" class="transition-opacity hover:opacity-70"><svg class="h-3.5 w-3.5"><use href="#i-pinterest"/></svg></a>
+            <a href="#" aria-label="TikTok" class="transition-opacity hover:opacity-70"><svg class="h-3.5 w-3.5"><use href="#i-tiktok"/></svg></a>
+          </div>
+          <button class="flex items-center gap-1.5 transition-opacity hover:opacity-70" aria-label="Country and currency">
+            <span>Serbia (USD $)</span>
+            <svg class="h-3 w-3"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar border-b border-ink/10">
+      <div class="container-site relative flex h-16 items-center justify-between lg:h-[59px]">
+        <div class="flex w-16 items-center lg:w-14">
+          <button id="menuOpen" class="p-1 lg:hidden" aria-label="Open menu">
+            <svg class="h-5 w-5"><use href="#i-menu"/></svg>
+          </button>
+          <button class="hidden p-1 lg:block" aria-label="Search">
+            <svg class="h-[22px] w-[22px]"><use href="#i-search"/></svg>
+          </button>
+        </div>
+
+        <nav class="hidden flex-1 grid-cols-[1fr_auto_1fr] items-center text-[14px] lg:grid" aria-label="Main">
+          <div class="flex items-center justify-end gap-5 pr-6 xl:gap-7 xl:pr-10">
+            <a href="#" class="flex items-center gap-1.5 transition-opacity hover:opacity-70">New <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
+            <a href="#" class="flex items-center gap-1.5 transition-opacity hover:opacity-70">Clothing <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
+            <a href="#" class="transition-opacity hover:opacity-70">Sale</a>
+          </div>
+          <a href="#" class="logo justify-self-center font-logo text-[31px] font-bold leading-none tracking-[0.02em]">IMPULSE</a>
+          <div class="flex items-center gap-5 pl-6 xl:gap-7 xl:pl-10">
+            <a href="#" class="transition-opacity hover:opacity-70">The Lookbook</a>
+            <a href="#" class="transition-opacity hover:opacity-70">Journal</a>
+            <a href="#" class="flex items-center gap-1.5 transition-opacity hover:opacity-70">Theme Features <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
+          </div>
+        </nav>
+
+        <a href="#" class="logo absolute left-1/2 -translate-x-1/2 font-logo text-[23px] font-bold leading-none tracking-[0.04em] lg:hidden">IMPULSE</a>
+
+        <div class="flex w-16 items-center justify-end gap-4 lg:w-14 lg:gap-6">
+          <button class="p-1 lg:hidden" aria-label="Search">
+            <svg class="h-5 w-5"><use href="#i-search"/></svg>
+          </button>
+          <button class="hidden p-1 lg:block" aria-label="Account">
+            <svg class="h-[22px] w-[22px]"><use href="#i-user"/></svg>
+          </button>
+          <button class="relative p-1" aria-label="Cart, 0 items">
+            <svg class="h-[22px] w-[22px]"><use href="#i-bag"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container-site pb-16 pt-6 lg:pb-24 lg:pt-8" aria-label="The Vela Shirt">
+      <div class="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-16">
+        <div class="lg:grid lg:grid-cols-[80px_minmax(0,1fr)] lg:items-start lg:gap-4">
+          <div class="hidden lg:flex lg:flex-col lg:gap-5">
+            <button class="gallery-thumb aspect-[4/5] w-20 overflow-hidden border border-transparent bg-[#f4f3f1] data-[active=true]:border-ink" data-src="images/Upland-pantalone-1-510x628.jpg" data-active="true" aria-label="View front view">
+              <img src="images/Upland-pantalone-1-510x628.jpg" alt="Upland pant front view" class="h-full w-full object-cover">
+            </button>
+            <button class="gallery-thumb aspect-[4/5] w-20 overflow-hidden border border-transparent bg-[#f4f3f1] data-[active=false]:border-transparent data-[active=true]:border-ink" data-src="images/Upland-pantalone-2-510x628.jpg" data-active="false" aria-label="View back view">
+              <img src="images/Upland-pantalone-2-510x628.jpg" alt="Upland pant back view" class="h-full w-full object-cover">
+            </button>
+            <button class="gallery-thumb aspect-[4/5] w-20 overflow-hidden border border-transparent bg-[#f4f3f1] data-[active=false]:border-transparent data-[active=true]:border-ink" data-src="images/1.jpg" data-active="false" aria-label="View jacket">
+              <img src="images/1.jpg" alt="Olive shell jacket" class="h-full w-full object-cover">
+            </button>
+          </div>
+
+          <div>
+            <div class="relative lg:hidden">
+              <div id="galleryTrack" class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
+                <div class="w-full shrink-0 snap-center">
+                  <img src="images/Upland-pantalone-1-510x628.jpg" alt="Upland pant front view" class="aspect-[9/10] w-full bg-[#f4f3f1] object-cover">
+                </div>
+                <div class="w-full shrink-0 snap-center">
+                  <img src="images/Upland-pantalone-2-510x628.jpg" alt="Upland pant back view" class="aspect-[9/10] w-full bg-[#f4f3f1] object-cover">
+                </div>
+                <div class="w-full shrink-0 snap-center">
+                  <img src="images/1.jpg" alt="Olive shell jacket" class="aspect-[9/10] w-full bg-[#f4f3f1] object-cover">
+                </div>
+              </div>
+              <button class="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-ink shadow-md" aria-label="Zoom image">
+                <svg class="h-5 w-5"><use href="#i-zoom"/></svg>
+              </button>
+            </div>
+            <div class="mt-4 flex justify-center gap-2 lg:hidden">
+              <button data-gallery-dot="0" data-active="true" class="h-2 w-2 rounded-full bg-ink/25 transition data-[active=true]:bg-ink" aria-label="Go to image 1"></button>
+              <button data-gallery-dot="1" data-active="false" class="h-2 w-2 rounded-full bg-ink/25 transition data-[active=true]:bg-ink" aria-label="Go to image 2"></button>
+              <button data-gallery-dot="2" data-active="false" class="h-2 w-2 rounded-full bg-ink/25 transition data-[active=true]:bg-ink" aria-label="Go to image 3"></button>
+            </div>
+
+            <div class="hidden lg:block">
+              <div class="aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+                <img id="productImage" src="images/Upland-pantalone-1-510x628.jpg" alt="Upland pant front view" class="h-full w-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:pt-14">
+          <h1 class="text-center text-[28px] leading-tight tracking-[-0.01em] lg:text-left lg:text-[40px]">The Vela Shirt</h1>
+
+          <div class="mt-5 flex items-center justify-center gap-2 text-[15px] lg:justify-start lg:text-[16px]">
+            <svg class="h-[18px] w-[18px]"><use href="#i-leaf"/></svg>
+            <span>Organic cotton</span>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-3 text-[16px] lg:justify-start lg:text-[17px]">
+            <span class="text-ink/45 line-through">$130</span>
+            <span>$118</span>
+            <span class="text-tide">Save $12</span>
+          </div>
+
+          <p class="mt-6 text-[15px] leading-[1.65] text-ink/90 lg:text-[16px]">The Vela Shirt is a relaxed linen button-up that feels easy, airy, and versatile. Made in a soft warm ivory linen, it has a slightly oversized shape, short sleeves, and a clean collar that gives it just enough structure while still feeling effortless.</p>
+
+          <ul class="mt-6 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed lg:text-[16px]">
+            <li>Relaxed fit</li>
+            <li>Button-front closure</li>
+            <li>Short sleeves</li>
+            <li>Soft linen texture</li>
+            <li>Easy warm-weather layer</li>
+          </ul>
+
+          <p class="mt-6 text-[15px] leading-[1.65] text-ink/90 lg:text-[16px]">Wear it open over a tank or buttoned up with matching trousers for an unfussy summer set.</p>
+
+          <div class="mt-8 flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.16em] lg:justify-start">
+            <span>Size chart</span>
+            <svg class="h-5 w-5"><use href="#i-ruler"/></svg>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-2 text-[15px] lg:justify-start">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#4CAF50]"></span>
+            <span>In stock, ready to ship</span>
+          </div>
+
+          <button class="mt-6 flex h-[46px] w-full items-center justify-center rounded bg-ink text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:bg-ink/90">Add to cart</button>
+
+          <div class="mt-8 border-t border-ink/15">
+            <details class="group border-b border-ink/15">
+              <summary class="flex h-[50px] cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+                Description
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="pb-5 text-[15px] leading-relaxed text-ink/80">A relaxed linen button-up with a slightly oversized shape, short sleeves, and a clean collar. Made in soft warm ivory linen for easy, airy wear all season.</p>
+            </details>
+            <details class="group border-b border-ink/15">
+              <summary class="flex h-[50px] cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+                Materials &amp; Care
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="pb-5 text-[15px] leading-relaxed text-ink/80">100% organic cotton. Machine wash cold on a gentle cycle. Line dry. Warm iron if needed.</p>
+            </details>
+            <details class="group border-b border-ink/15">
+              <summary class="flex h-[50px] cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+                Certifications
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="pb-5 text-[15px] leading-relaxed text-ink/80">GOTS certified organic cotton. OEKO-TEX Standard 100 certified, free from harmful substances.</p>
+            </details>
+            <details class="group border-b border-ink/15">
+              <summary class="flex h-[50px] cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+                Shipping &amp; Returns
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="pb-5 text-[15px] leading-relaxed text-ink/80">Free shipping on orders over $100. Returns accepted within 30 days of delivery.</p>
+            </details>
+          </div>
+
+          <div class="mt-8 flex items-center gap-7 text-[14px]">
+            <a href="#" class="flex items-center gap-2 transition-opacity hover:opacity-70">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-white"><svg class="h-3 w-3"><use href="#i-facebook"/></svg></span>
+              Share
+            </a>
+            <a href="#" class="flex items-center gap-2 transition-opacity hover:opacity-70">
+              <svg class="h-5 w-5"><use href="#i-x"/></svg>
+              Share
+            </a>
+            <a href="#" class="flex items-center gap-2 transition-opacity hover:opacity-70">
+              <svg class="h-5 w-5"><use href="#i-pinterest"/></svg>
+              Pin it
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-24 pt-16 lg:pb-28 lg:pt-24" aria-label="You may also like">
+      <div class="container-site">
+        <h2 class="text-[28px] leading-tight lg:text-[30px]">You may also like</h2>
+      </div>
+
+      <div class="mt-6 lg:hidden">
+        <div id="recTrack" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-4 px-4">
+          <article class="group w-[44%] shrink-0 snap-start">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/1.jpg" alt="The Sela Long-Sleeve" loading="lazy" class="h-full w-full object-cover">
+            </a>
+            <a href="#" class="mt-3 block text-[14px] leading-snug">The Sela Long-Sleeve</a>
+            <p class="mt-1 text-[13px] text-ink/80">$85</p>
+          </article>
+          <article class="group w-[44%] shrink-0 snap-start">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/Upland-pantalone-2-510x628.jpg" alt="The Brisa Overshirt" loading="lazy" class="h-full w-full object-cover">
+            </a>
+            <a href="#" class="mt-3 block text-[14px] leading-snug">The Brisa Overshirt</a>
+            <p class="mt-1 text-[13px] text-ink/80">$132</p>
+          </article>
+          <article class="group w-[44%] shrink-0 snap-start">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/Upland-pantalone-1-510x628.jpg" alt="The Ines Tee" loading="lazy" class="h-full w-full object-cover">
+            </a>
+            <a href="#" class="mt-3 block text-[14px] leading-snug">The Ines Tee</a>
+            <p class="mt-1 text-[13px] text-ink/80">$68</p>
+          </article>
+          <article class="group w-[44%] shrink-0 snap-start">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/1.jpg" alt="The Rib Tee" loading="lazy" class="h-full w-full object-cover">
+            </a>
+            <a href="#" class="mt-3 block text-[14px] leading-snug">The Rib Tee</a>
+            <p class="mt-1 text-[13px] text-ink/80">$72</p>
+          </article>
+          <article class="group w-[44%] shrink-0 snap-start">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/Upland-pantalone-2-510x628.jpg" alt="The Form Long-Sleeve" loading="lazy" class="h-full w-full object-cover">
+            </a>
+            <a href="#" class="mt-3 block text-[14px] leading-snug">The Form Long-Sleeve</a>
+            <p class="mt-1 text-[13px] text-ink/80">$78</p>
+          </article>
+        </div>
+        <div class="mt-5 flex items-center gap-2 px-1">
+          <button id="recPrev" class="p-1 text-ink/40 transition-colors hover:text-ink" aria-label="Previous products">
+            <svg class="h-4 w-4 rotate-90"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="relative h-[5px] flex-1 overflow-hidden rounded-full bg-[#E4E3DF]">
+            <div id="recThumb" class="absolute left-0 top-0 h-full rounded-full bg-[#7A7A76]"></div>
+          </div>
+          <button id="recNext" class="p-1 text-ink/40 transition-colors hover:text-ink" aria-label="Next products">
+            <svg class="h-4 w-4 -rotate-90"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="container-site hidden lg:block">
+        <div class="mt-8 grid grid-cols-5 gap-6">
+          <article class="group">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/1.jpg" alt="The Sela Long-Sleeve" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-1 items-center justify-center bg-[#5B6670]/95 py-2.5 text-[13px] text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 lg:flex">Quick View</span>
+            </a>
+            <a href="#" class="mt-3 block text-[15px] leading-snug">The Sela Long-Sleeve</a>
+            <p class="mt-1 text-[14px] text-ink/80">$85</p>
+          </article>
+          <article class="group">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/Upland-pantalone-2-510x628.jpg" alt="The Brisa Overshirt" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-1 items-center justify-center bg-[#5B6670]/95 py-2.5 text-[13px] text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 lg:flex">Quick View</span>
+            </a>
+            <a href="#" class="mt-3 block text-[15px] leading-snug">The Brisa Overshirt</a>
+            <p class="mt-1 text-[14px] text-ink/80">$132</p>
+          </article>
+          <article class="group">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/Upland-pantalone-1-510x628.jpg" alt="The Ines Tee" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-1 items-center justify-center bg-[#5B6670]/95 py-2.5 text-[13px] text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 lg:flex">Quick View</span>
+            </a>
+            <a href="#" class="mt-3 block text-[15px] leading-snug">The Ines Tee</a>
+            <p class="mt-1 text-[14px] text-ink/80">$68</p>
+          </article>
+          <article class="group">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/1.jpg" alt="The Rib Tee" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-1 items-center justify-center bg-[#5B6670]/95 py-2.5 text-[13px] text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 lg:flex">Quick View</span>
+            </a>
+            <a href="#" class="mt-3 block text-[15px] leading-snug">The Rib Tee</a>
+            <p class="mt-1 text-[14px] text-ink/80">$72</p>
+          </article>
+          <article class="group">
+            <a href="#" class="relative block aspect-[2/3] overflow-hidden bg-[#f4f3f1]">
+              <img src="images/Upland-pantalone-2-510x628.jpg" alt="The Form Long-Sleeve" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-1 items-center justify-center bg-[#5B6670]/95 py-2.5 text-[13px] text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 lg:flex">Quick View</span>
+            </a>
+            <a href="#" class="mt-3 block text-[15px] leading-snug">The Form Long-Sleeve</a>
+            <p class="mt-1 text-[14px] text-ink/80">$78</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-mist pb-12 pt-16 lg:pb-16 lg:pt-20" aria-label="Reviews">
+      <h2 class="text-center text-[34px] leading-tight lg:text-[40px]">Hear it from them</h2>
+
+      <div id="reviewTrack" class="no-scrollbar relative mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 lg:mt-14 lg:gap-8 lg:px-8">
+        <div class="w-[8%] shrink-0 lg:w-[27%]" aria-hidden="true"></div>
+        <article class="w-[84%] shrink-0 snap-center bg-white px-7 py-10 text-center shadow-[0_16px_40px_rgba(42,55,67,0.08)] lg:w-[46%] lg:px-14 lg:py-12">
+          <div class="flex justify-center gap-1.5">
+            <svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg>
+          </div>
+          <p class="mt-5 text-[16px] leading-relaxed lg:text-[17px]">Couldn't be happier with the service I received from this company.</p>
+          <p class="mt-6 text-[16px] font-medium">Leslie M.</p>
+          <p class="mt-1 text-[14px] text-ink/70">Toronto, ON</p>
+        </article>
+        <article class="w-[84%] shrink-0 snap-center bg-white px-7 py-10 text-center shadow-[0_16px_40px_rgba(42,55,67,0.08)] lg:-translate-y-6 lg:w-[46%] lg:px-14 lg:py-16">
+          <div class="flex justify-center gap-1.5">
+            <svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg>
+          </div>
+          <p class="mt-5 text-[16px] leading-relaxed lg:text-[17px]">Really went out of their way to make me feel special as a customer, highly recommend!</p>
+          <p class="mt-6 text-[16px] font-medium">Rachel F.</p>
+          <p class="mt-1 text-[14px] text-ink/70">Los Angeles, CA</p>
+        </article>
+        <article class="w-[84%] shrink-0 snap-center bg-white px-7 py-10 text-center shadow-[0_16px_40px_rgba(42,55,67,0.08)] lg:w-[46%] lg:px-14 lg:py-12">
+          <div class="flex justify-center gap-1.5">
+            <svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg>
+          </div>
+          <p class="mt-5 text-[16px] leading-relaxed lg:text-[17px]">Fantastic fabrics, great fit and no issues going through the laundry either!</p>
+          <p class="mt-6 text-[16px] font-medium">Sam R.</p>
+          <p class="mt-1 text-[14px] text-ink/70">Brooklyn, NY</p>
+        </article>
+        <article class="w-[84%] shrink-0 snap-center bg-white px-7 py-10 text-center shadow-[0_16px_40px_rgba(42,55,67,0.08)] lg:w-[46%] lg:px-14 lg:py-12">
+          <div class="flex justify-center gap-1.5">
+            <svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg>
+          </div>
+          <p class="mt-5 text-[16px] leading-relaxed lg:text-[17px]">Beautifully made pieces that feel even better in person. I reach for them constantly.</p>
+          <p class="mt-6 text-[16px] font-medium">Priya K.</p>
+          <p class="mt-1 text-[14px] text-ink/70">Austin, TX</p>
+        </article>
+        <article class="w-[84%] shrink-0 snap-center bg-white px-7 py-10 text-center shadow-[0_16px_40px_rgba(42,55,67,0.08)] lg:w-[46%] lg:px-14 lg:py-12">
+          <div class="flex justify-center gap-1.5">
+            <svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg>
+          </div>
+          <p class="mt-5 text-[16px] leading-relaxed lg:text-[17px]">The linen is soft, the fit is easy, and the colors go with everything I own.</p>
+          <p class="mt-6 text-[16px] font-medium">Dana W.</p>
+          <p class="mt-1 text-[14px] text-ink/70">Portland, OR</p>
+        </article>
+        <div class="w-[8%] shrink-0 lg:w-[27%]" aria-hidden="true"></div>
+      </div>
+
+      <div class="mt-8 flex justify-center gap-2.5 lg:mt-10">
+        <button data-review-dot="0" data-active="false" class="h-2 w-2 rounded-full bg-ink/25 transition-colors data-[active=true]:bg-ink" aria-label="Go to review 1"></button>
+        <button data-review-dot="1" data-active="true" class="h-2 w-2 rounded-full bg-ink/25 transition-colors data-[active=true]:bg-ink" aria-label="Go to review 2"></button>
+        <button data-review-dot="2" data-active="false" class="h-2 w-2 rounded-full bg-ink/25 transition-colors data-[active=true]:bg-ink" aria-label="Go to review 3"></button>
+        <button data-review-dot="3" data-active="false" class="h-2 w-2 rounded-full bg-ink/25 transition-colors data-[active=true]:bg-ink" aria-label="Go to review 4"></button>
+        <button data-review-dot="4" data-active="false" class="h-2 w-2 rounded-full bg-ink/25 transition-colors data-[active=true]:bg-ink" aria-label="Go to review 5"></button>
+      </div>
+    </section>
+
+    <section class="relative" aria-label="Sustainability">
+      <img src="images/3.png" alt="Soft natural light through linen curtains" class="h-[520px] w-full object-cover object-center lg:h-[580px]">
+      <div class="absolute inset-0 bg-ink/40"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+        <p class="text-[12px] uppercase tracking-[0.26em] lg:text-[13px]">Crafted with care</p>
+        <h2 class="mt-4 text-[40px] leading-[1.05] lg:text-[64px]">Focus on Sustainability</h2>
+        <p class="mt-5 max-w-[520px] text-[16px] leading-relaxed lg:mt-6 lg:text-[18px]">Quality materials, thoughtful details, and products made to keep up.</p>
+        <a href="#" class="mt-8 inline-flex items-center justify-center rounded-full border border-white px-8 py-3.5 text-[11px] uppercase leading-none tracking-[0.18em] transition-colors duration-300 hover:bg-white hover:text-ink">Learn more</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink text-white" aria-label="Footer">
+    <div class="container-site hidden gap-x-8 gap-y-12 py-16 lg:grid lg:grid-cols-[1fr_1fr_1fr_3fr] lg:py-20">
+      <div>
+        <h2 class="text-[13px] font-medium uppercase tracking-[0.16em]">Shop</h2>
+        <ul class="mt-6 space-y-3.5 text-[14px] text-white/90">
+          <li><a href="#" class="transition-opacity hover:opacity-70">New Arrivals</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Best Sellers</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Dresses</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Tees</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Linen</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-[13px] font-medium uppercase tracking-[0.16em]">The Company</h2>
+        <ul class="mt-6 space-y-3.5 text-[14px] text-white/90">
+          <li><a href="#" class="transition-opacity hover:opacity-70">Our Story</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Sustainability</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Careers</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Brand Values</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-[13px] font-medium uppercase tracking-[0.16em]">Get Help</h2>
+        <ul class="mt-6 space-y-3.5 text-[14px] text-white/90">
+          <li><a href="#" class="transition-opacity hover:opacity-70">FAQ</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Shipping &amp; Returns</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Size Guide</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-70">Contact Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-[13px] font-medium uppercase tracking-[0.16em]">Sign up for Impulse updates</h2>
+        <p class="mt-6 max-w-[420px] text-[14px] leading-relaxed text-white/90">Be the first to know about our biggest and best sales. We'll never send more than one email a month.</p>
+        <form class="mt-6 flex max-w-[420px] items-center border-b border-white/70 pb-2" action="#" method="post">
+          <label for="newsletter-desktop" class="sr-only">Email address</label>
+          <input id="newsletter-desktop" type="email" placeholder="Enter your email" class="w-full bg-transparent pr-4 text-[14px] text-white placeholder-white/70 focus:outline-none">
+          <button type="submit" aria-label="Subscribe" class="shrink-0 transition-opacity hover:opacity-70">
+            <svg class="h-5 w-5"><use href="#i-envelope"/></svg>
+          </button>
+        </form>
+        <div class="mt-6 flex items-center gap-5">
+          <a href="#" aria-label="Instagram" class="transition-opacity hover:opacity-70"><svg class="h-5 w-5"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="Threads" class="transition-opacity hover:opacity-70"><svg class="h-5 w-5"><use href="#i-threads"/></svg></a>
+          <a href="#" aria-label="Facebook" class="transition-opacity hover:opacity-70"><svg class="h-5 w-5"><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="YouTube" class="transition-opacity hover:opacity-70"><svg class="h-5 w-5"><use href="#i-youtube"/></svg></a>
+          <a href="#" aria-label="Pinterest" class="transition-opacity hover:opacity-70"><svg class="h-5 w-5"><use href="#i-pinterest"/></svg></a>
+          <a href="#" aria-label="TikTok" class="transition-opacity hover:opacity-70"><svg class="h-5 w-5"><use href="#i-tiktok"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-site py-8 lg:hidden">
+      <details class="group border-b border-white/20 py-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-[14px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+          Shop
+          <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+        </summary>
+        <ul class="mt-5 space-y-3.5 text-[14px] text-white/90">
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">Dresses</a></li>
+          <li><a href="#">Tees</a></li>
+          <li><a href="#">Linen</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </details>
+      <details class="group border-b border-white/20 py-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-[14px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+          The Company
+          <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+        </summary>
+        <ul class="mt-5 space-y-3.5 text-[14px] text-white/90">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Brand Values</a></li>
+        </ul>
+      </details>
+      <details class="group border-b border-white/20 py-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-[14px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+          Get Help
+          <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+        </summary>
+        <ul class="mt-5 space-y-3.5 text-[14px] text-white/90">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </details>
+      <details class="group border-b border-white/20 py-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-[14px] uppercase tracking-[0.14em] [&amp;::-webkit-details-marker]:hidden">
+          Sign up for Impulse updates
+          <svg class="h-4 w-4 transition-transform group-open:rotate-180"><use href="#i-chevron"/></svg>
+        </summary>
+        <p class="mt-5 text-[14px] leading-relaxed text-white/90">Be the first to know about our biggest and best sales. We'll never send more than one email a month.</p>
+        <form class="mt-5 flex items-center border-b border-white/70 pb-2" action="#" method="post">
+          <label for="newsletter-mobile" class="sr-only">Email address</label>
+          <input id="newsletter-mobile" type="email" placeholder="Enter your email" class="w-full bg-transparent pr-4 text-[14px] text-white placeholder-white/70 focus:outline-none">
+          <button type="submit" aria-label="Subscribe" class="shrink-0"><svg class="h-5 w-5"><use href="#i-envelope"/></svg></button>
+        </form>
+        <div class="mt-6 flex items-center gap-5">
+          <a href="#" aria-label="Instagram"><svg class="h-5 w-5"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="Threads"><svg class="h-5 w-5"><use href="#i-threads"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="h-5 w-5"><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg class="h-5 w-5"><use href="#i-youtube"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg class="h-5 w-5"><use href="#i-pinterest"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg class="h-5 w-5"><use href="#i-tiktok"/></svg></a>
+        </div>
+      </details>
+    </div>
+
+    <div class="pb-6 text-center text-[13px] text-white/80 lg:pb-8">Powered by Shopify</div>
+  </footer>
+
+  <div id="mobileMenu" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div class="absolute inset-0 bg-black/40" data-close-menu></div>
+    <div id="mobileMenuPanel" class="absolute left-0 top-0 flex h-full w-[86%] max-w-sm -translate-x-full flex-col bg-white p-6 text-ink transition-transform duration-300">
+      <div class="flex items-center justify-between">
+        <span class="font-logo text-[23px] font-bold tracking-[0.04em]">IMPULSE</span>
+        <button class="p-1" data-close-menu aria-label="Close menu"><svg class="h-5 w-5"><use href="#i-close"/></svg></button>
+      </div>
+      <nav class="mt-8 flex flex-col gap-5 text-[17px]" aria-label="Mobile">
+        <a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">New <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
+        <a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">Clothing <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
+        <a href="#" class="border-b border-black/10 pb-4">Sale</a>
+        <a href="#" class="border-b border-black/10 pb-4">The Lookbook</a>
+        <a href="#" class="border-b border-black/10 pb-4">Journal</a>
+        <a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">Theme Features <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
+      </nav>
+      <div class="mt-auto space-y-3 pt-8 text-[14px] text-ink/80">
+        <a href="#" class="block">Sustainability</a>
+        <a href="#" class="block">Garment Care</a>
+        <a href="#" class="block">Find a Store</a>
+        <a href="#" class="block">Customer Care</a>
+        <p class="pt-3 text-[13px] text-ink/60">Serbia (USD $)</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const siteHeader = document.getElementById('siteHeader');
+    const syncHeader = () => siteHeader.classList.toggle('is-stuck', window.scrollY > 20);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+    const openMenu = () => {
+      mobileMenu.classList.remove('hidden');
+      requestAnimationFrame(() => mobileMenuPanel.classList.remove('-translate-x-full'));
+      document.body.classList.add('overflow-hidden');
+    };
+    const closeMenu = () => {
+      mobileMenuPanel.classList.add('-translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => mobileMenu.classList.add('hidden'), 280);
+    };
+    document.getElementById('menuOpen').addEventListener('click', openMenu);
+    document.querySelectorAll('[data-close-menu]').forEach((el) => el.addEventListener('click', closeMenu));
+
+    const productImage = document.getElementById('productImage');
+    const galleryThumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
+    galleryThumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        productImage.src = thumb.dataset.src;
+        productImage.alt = thumb.querySelector('img').alt;
+        galleryThumbs.forEach((t) => { t.dataset.active = String(t === thumb); });
+      });
+    });
+
+    const galleryTrack = document.getElementById('galleryTrack');
+    const galleryDots = Array.from(document.querySelectorAll('[data-gallery-dot]'));
+    galleryTrack.addEventListener('scroll', () => {
+      const index = Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth);
+      galleryDots.forEach((dot, i) => { dot.dataset.active = String(i === index); });
+    }, { passive: true });
+    galleryDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => galleryTrack.scrollTo({ left: i * galleryTrack.clientWidth, behavior: 'smooth' }));
+    });
+
+    const recTrack = document.getElementById('recTrack');
+    const recThumb = document.getElementById('recThumb');
+    const syncRec = () => {
+      const max = recTrack.scrollWidth - recTrack.clientWidth;
+      const visible = Math.min(1, recTrack.clientWidth / recTrack.scrollWidth);
+      const width = Math.max(visible * 100, 12);
+      recThumb.style.width = width + '%';
+      const progress = max > 0 ? recTrack.scrollLeft / max : 0;
+      recThumb.style.left = progress * (100 - width) + '%';
+    };
+    recTrack.addEventListener('scroll', syncRec, { passive: true });
+    window.addEventListener('resize', syncRec);
+    syncRec();
+    document.getElementById('recPrev').addEventListener('click', () => recTrack.scrollBy({ left: -recTrack.clientWidth * 0.5, behavior: 'smooth' }));
+    document.getElementById('recNext').addEventListener('click', () => recTrack.scrollBy({ left: recTrack.clientWidth * 0.5, behavior: 'smooth' }));
+
+    const reviewTrack = document.getElementById('reviewTrack');
+    const reviewCards = Array.from(reviewTrack.querySelectorAll(':scope > article'));
+    const reviewDots = Array.from(document.querySelectorAll('[data-review-dot]'));
+    const centerReview = (i, behavior = 'smooth') => {
+      const card = reviewCards[i];
+      const left = card.offsetLeft - (reviewTrack.clientWidth - card.offsetWidth) / 2;
+      reviewTrack.scrollTo({ left: Math.max(0, left), behavior });
+    };
+    const syncReviewDots = () => {
+      const center = reviewTrack.scrollLeft + reviewTrack.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      reviewCards.forEach((card, i) => {
+        const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      reviewDots.forEach((dot, i) => { dot.dataset.active = String(i === best); });
+    };
+    reviewTrack.addEventListener('scroll', syncReviewDots, { passive: true });
+    reviewDots.forEach((dot, i) => dot.addEventListener('click', () => centerReview(i)));
+    window.addEventListener('load', () => setTimeout(() => centerReview(1, 'auto'), 200));
+    syncReviewDots();
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@source "../**/*.php";
+@source "../js/**/*.js";
+@source not "../node_modules";
+
+@theme {
+  --color-ink: #2A3743;
+  --color-cream: #EDEBE7;
+  --color-peach: #FDDACA;
+  --color-blush: #FFC7AB;
+  --color-tide: #3C6E7B;
+  --color-fog: #E9EBEC;
+  --color-mist: #E8EDF2;
+
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Playfair Display", Georgia, serif;
+}
+
+@layer components {
+  .single-product-price .price {
+    @apply flex flex-wrap items-center justify-center gap-3;
+  }
+
+  .single-product-price del {
+    @apply text-ink/45 line-through;
+  }
+
+  .single-product-price ins {
+    @apply no-underline;
+  }
+
+  .single-product-cart form.cart {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .single-product-cart form.variations_form {
+    @apply block;
+  }
+
+  .single-product-cart .woocommerce-variation-add-to-cart {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .single-product-cart .quantity {
+    @apply inline-flex h-[46px] shrink-0 items-center rounded border border-ink/20 bg-white transition-colors focus-within:border-ink/50;
+  }
+
+  .single-product-cart .quantity .qty {
+    @apply h-full w-16 border-0 bg-transparent px-2 text-center text-[15px] text-ink focus:outline-none;
+    -moz-appearance: textfield;
+  }
+
+  .single-product-cart .quantity .qty::-webkit-outer-spin-button,
+  .single-product-cart .quantity .qty::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .single-product-cart .screen-reader-text {
+    @apply sr-only;
+  }
+
+  .single-product-cart .single_add_to_cart_button.button {
+    @apply inline-flex h-[46px] min-w-[180px] flex-1 items-center justify-center gap-2 rounded bg-ink! px-6 text-[11px] uppercase tracking-[0.18em] text-white! transition-colors float-none;
+  }
+
+  .single-product-cart .single_add_to_cart_button.button:hover {
+    @apply bg-ink/90!;
+  }
+
+  .single-product-cart .single_add_to_cart_button.button.disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+
+  .single-product-cart .single_add_to_cart_button.button.is-loading {
+    @apply cursor-wait opacity-70;
+  }
+
+  .single-product-cart .single_add_to_cart_button.button::before {
+    @apply size-[17px] shrink-0 bg-current;
+    content: "";
+    -webkit-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M6%208h12l-1.2%2012.5H7.2L6%208Z%22/%3E%3Cpath%20d=%22M9%2010V6.5a3%203%200%200%201%206%200V10%22/%3E%3C/svg%3E) center / contain no-repeat;
+    mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M6%208h12l-1.2%2012.5H7.2L6%208Z%22/%3E%3Cpath%20d=%22M9%2010V6.5a3%203%200%200%201%206%200V10%22/%3E%3C/svg%3E) center / contain no-repeat;
+  }
+
+  .single-product-cart .single_add_to_cart_button.button.is-loading::before {
+    @apply animate-spin rounded-full border-2 border-white/40 border-t-white bg-transparent;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .single-product-cart .variations,
+  .single-product-cart .reset_variations {
+    @apply hidden;
+  }
+
+  .single-product-cart .single_variation {
+    display: none !important;
+  }
+
+  .product-cart-status {
+    @apply w-full text-[13px] leading-snug;
+  }
+
+  .product-cart-status[data-state="success"] {
+    @apply text-[#2F6B3A];
+  }
+
+  .product-cart-status[data-state="error"] {
+    @apply text-[#A33A2B];
+  }
+
+  .product-cart-status[data-state="loading"] {
+    @apply text-ink/70;
+  }
+
+  .single-product-attributes table {
+    @apply w-full border-collapse;
+  }
+
+  .single-product-attributes th,
+  .single-product-attributes td {
+    @apply border-b border-ink/10 px-0 py-2 text-left align-top;
+  }
+
+  .single-product-attributes th {
+    @apply w-2/5 font-medium;
+  }
+
+  body.quick-view-open {
+    @apply overflow-hidden;
+  }
+}
