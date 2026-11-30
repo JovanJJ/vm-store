@@ -30,6 +30,7 @@ defined( 'ABSPATH' ) || exit;
 
 		foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
 			$_product = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
+			$product_unit_price = $_product instanceof WC_Product ? WC()->cart->get_product_price( $_product ) : '';
 
 			/**
 			 * Filter whether this cart item is visible in the checkout review order table.
@@ -54,9 +55,16 @@ defined( 'ABSPATH' ) || exit;
 						 */
 						$product_name = apply_filters( 'woocommerce_cart_item_name', $cart_item_name, $cart_item, $cart_item_key );
 						?>
-						<?php echo wp_kses_post( $product_name ) . '&nbsp;'; ?>
-						<?php echo apply_filters( 'woocommerce_checkout_cart_item_quantity', ' <strong class="product-quantity">' . sprintf( '&times;&nbsp;%s', esc_html( $cart_item['quantity'] ) ) . '</strong>', $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WooCommerce.Commenting.CommentHooks.MissingHookComment -- pre-existing undocumented hook, out of scope here ?>
-						<?php echo wc_get_formatted_cart_item_data( $cart_item, false, $cart_item_name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<div class="checkout-review-item flex gap-3">
+						<div class="checkout-review-item__image aspect-[3/4] w-[72px] shrink-0 overflow-hidden bg-[#BAA89A]">
+								<?php echo $_product->get_image( 'full', array( 'class' => 'h-full w-full object-contain', 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce generates escaped image markup. ?>
+							</div>
+							<div class="min-w-0 flex-1">
+								<div class="checkout-review-item__name font-medium leading-snug"><?php echo wp_kses_post( $product_name ); ?><?php echo apply_filters( 'woocommerce_checkout_cart_item_quantity', ' <strong class="product-quantity">' . sprintf( '&times;&nbsp;%s', esc_html( $cart_item['quantity'] ) ) . '</strong>', $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WooCommerce.Commenting.CommentHooks.MissingHookComment -- pre-existing undocumented hook, out of scope here ?></div>
+								<div class="mt-1 text-[11px] text-ink/60">Cena: <?php echo wp_kses_post( $product_unit_price ); ?></div>
+								<?php echo wc_get_formatted_cart_item_data( $cart_item, false, $cart_item_name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</div>
+						</div>
 					</td>
 					<td class="product-total">
 						<?php echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

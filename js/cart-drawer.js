@@ -4,6 +4,9 @@
 	const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 	let lastFocusedElement = null;
 	let busy = false;
+	const cartPageTimers = new Map();
+	const cartPageQueue = new Map();
+	let cartPageRequestRunning = false;
 
 	const getDrawer = function() {
 		return document.querySelector( drawerSelector );
@@ -198,7 +201,150 @@
 			} );
 	};
 
+	const getCartPageFeedback = function() {
+		const page = document.querySelector( '[data-cart-page]' );
+		return page ? {
+			page,
+			loading: page.querySelector( '[data-cart-page-loading]' ),
+			error: page.querySelector( '[data-cart-page-error]' ),
+		} : null;
+	};
+
+	const updateCartPagePendingState = function() {
+		const feedback = getCartPageFeedback();
+		if ( ! feedback ) {
+			return;
+		}
+
+		const pending = cartPageRequestRunning || cartPageQueue.size > 0 || cartPageTimers.size > 0;
+		feedback.page.classList.toggle( 'cart-auto-update-pending', pending );
+		feedback.page.querySelectorAll( '.cart-collaterals .wc-proceed-to-checkout a' ).forEach( function( link ) {
+			link.setAttribute( 'aria-disabled', pending ? 'true' : 'false' );
+		} );
+		if ( feedback.loading ) {
+			feedback.loading.classList.toggle( 'hidden', ! pending );
+		}
+	};
+
+	const showCartPageError = function( message ) {
+		const feedback = getCartPageFeedback();
+		if ( feedback && feedback.error ) {
+			feedback.error.textContent = message;
+			feedback.error.classList.remove( 'hidden' );
+		}
+	};
+
+	const runCartPageQueue = function() {
+		if ( cartPageRequestRunning || ! cartPageQueue.size || 'undefined' === typeof fishingStoreCartDrawer ) {
+			return;
+		}
+
+		const next = cartPageQueue.entries().next().value;
+		const itemKey = next[ 0 ];
+		const request = next[ 1 ];
+		cartPageQueue.delete( itemKey );
+		cartPageRequestRunning = true;
+		updateCartPagePendingState();
+
+		const body = new FormData();
+		body.set( 'action', 'fishing_store_cart_drawer' );
+		body.set( 'nonce', fishingStoreCartDrawer.nonce );
+		body.set( 'operation', request.operation );
+		body.set( 'cart_item_key', itemKey );
+		body.set( 'cart_page', '1' );
+		if ( 'update' === request.operation ) {
+			body.set( 'quantity', String( request.quantity ) );
+		}
+
+		fetch( fishingStoreCartDrawer.ajaxUrl, { method: 'POST', credentials: 'same-origin', body } )
+			.then( function( response ) {
+				return response.json();
+			} )
+			.then( function( json ) {
+				if ( ! json || ! json.success ) {
+					throw new Error( json && json.data && json.data.message ? json.data.message : 'Korpa nije ažurirana. Pokušajte ponovo.' );
+				}
+				if ( ! cartPageQueue.size && ! cartPageTimers.size ) {
+					applyFragments( json.data.fragments || {} );
+					updateCount( json.data.cart_count );
+				}
+			} )
+			.catch( function( error ) {
+				if ( ! cartPageQueue.size && ! cartPageTimers.size ) {
+					showCartPageError( error.message || 'Korpa nije ažurirana. Pokušajte ponovo.' );
+					const currentInput = document.querySelector( '[data-cart-item-key="' + itemKey + '"] input.qty' );
+					if ( currentInput ) {
+						currentInput.value = currentInput.defaultValue;
+					}
+				}
+			} )
+			.finally( function() {
+				cartPageRequestRunning = false;
+				updateCartPagePendingState();
+				runCartPageQueue();
+			} );
+	};
+
+	const queueCartPageRequest = function( operation, itemKey, quantity ) {
+		const feedback = getCartPageFeedback();
+		if ( ! feedback ) {
+			return;
+		}
+		if ( feedback.error ) {
+			feedback.error.textContent = '';
+			feedback.error.classList.add( 'hidden' );
+		}
+		cartPageQueue.set( itemKey, { operation, quantity } );
+		updateCartPagePendingState();
+		runCartPageQueue();
+	};
+
+	const scheduleCartPageQuantity = function( input ) {
+		const row = input.closest( '[data-cart-item-key]' );
+		if ( ! row ) {
+			return;
+		}
+		const itemKey = row.dataset.cartItemKey;
+		const previousTimer = cartPageTimers.get( itemKey );
+		if ( previousTimer ) {
+			window.clearTimeout( previousTimer );
+		}
+		const timer = window.setTimeout( function() {
+			cartPageTimers.delete( itemKey );
+			queueCartPageRequest( 'update', itemKey, input.value );
+			updateCartPagePendingState();
+		}, 400 );
+		cartPageTimers.set( itemKey, timer );
+		updateCartPagePendingState();
+	};
+
+	if ( document.querySelector( '[data-cart-page]' ) ) {
+		document.body.classList.add( 'cart-auto-update' );
+	}
+
 	document.addEventListener( 'click', function( event ) {
+		const checkoutLink = event.target.closest( '.cart-collaterals .wc-proceed-to-checkout a' );
+		if ( checkoutLink && ( cartPageRequestRunning || cartPageQueue.size || cartPageTimers.size ) ) {
+			event.preventDefault();
+			return;
+		}
+
+		const cartPageRemove = event.target.closest( '.woocommerce-cart-form [data-cart-item-key] .product-remove a.remove' );
+		if ( cartPageRemove ) {
+			event.preventDefault();
+			const row = cartPageRemove.closest( '[data-cart-item-key]' );
+			const itemKey = row && row.dataset.cartItemKey;
+			if ( itemKey ) {
+				const timer = cartPageTimers.get( itemKey );
+				if ( timer ) {
+					window.clearTimeout( timer );
+					cartPageTimers.delete( itemKey );
+				}
+				queueCartPageRequest( 'remove', itemKey );
+			}
+			return;
+		}
+
 		const cartButton = event.target.closest( '[data-cart-button]' );
 		if ( cartButton ) {
 			event.preventDefault();
@@ -235,6 +381,12 @@
 	} );
 
 	document.addEventListener( 'change', function( event ) {
+		const cartPageQuantity = event.target.closest( '.woocommerce-cart-form [data-cart-item-key] input.qty' );
+		if ( cartPageQuantity ) {
+			scheduleCartPageQuantity( cartPageQuantity );
+			return;
+		}
+
 		const input = event.target.closest( '[data-cart-quantity]' );
 		if ( ! input ) {
 			return;
@@ -245,6 +397,13 @@
 		const quantity = Math.min( max, Math.max( min, parseInt( input.value, 10 ) || min ) );
 		input.value = String( quantity );
 		sendCartRequest( 'update', item, quantity );
+	} );
+
+	document.addEventListener( 'input', function( event ) {
+		const input = event.target.closest( '.woocommerce-cart-form [data-cart-item-key] input.qty' );
+		if ( input ) {
+			scheduleCartPageQuantity( input );
+		}
 	} );
 
 	document.addEventListener( 'keydown', function( event ) {

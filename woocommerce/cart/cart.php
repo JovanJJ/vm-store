@@ -19,25 +19,29 @@ defined( 'ABSPATH' ) || exit;
 
 do_action( 'woocommerce_before_cart' ); ?>
 
-<section class="container-site py-10 lg:py-16" aria-labelledby="cart-page-title">
-	<header class="mb-8 border-b border-ink/10 pb-5 lg:mb-10">
-		<h1 id="cart-page-title" class="text-[30px] leading-tight lg:text-[38px]">Vaša korpa</h1>
+<section class="container-site mx-auto w-full max-w-[1280px] py-8 lg:py-12" data-cart-page aria-labelledby="cart-page-title">
+	<header class="mb-7 pb-1 lg:mb-9">
+		<h1 id="cart-page-title" class="text-[28px] leading-tight lg:text-[34px]">Vaša korpa</h1>
 		<p class="mt-2 text-[14px] text-ink/65">Pregledajte proizvode pre završetka kupovine.</p>
 	</header>
-	<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)] lg:gap-12">
+	<div class="mb-4 min-h-6 text-[13px] text-ink/60" data-cart-page-feedback aria-live="polite" aria-atomic="true">
+		<span class="hidden" data-cart-page-loading>Korpa se ažurira…</span>
+		<span class="hidden text-[#A33A2B]" data-cart-page-error role="alert"></span>
+	</div>
+	<div class="grid items-start gap-6 md:gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.8fr)] lg:gap-10">
 
-	<form class="woocommerce-cart-form min-w-0" action="<?php echo esc_url( wc_get_cart_url() ); ?>" method="post">
+	<form class="woocommerce-cart-form min-w-0 rounded border border-ink/10 bg-[#F8F7F5] p-4 shadow-[0_4px_18px_rgba(42,55,67,0.04)] sm:p-5 lg:p-6" action="<?php echo esc_url( wc_get_cart_url() ); ?>" method="post">
 	<?php do_action( 'woocommerce_before_cart_table' ); ?>
 
 	<table class="shop_table shop_table_responsive cart woocommerce-cart-form__contents w-full border-collapse" cellspacing="0">
 		<thead>
 			<tr>
-				<th scope="col" class="product-remove"><span class="screen-reader-text"><?php esc_html_e( 'Remove item', 'woocommerce' ); ?></span></th>
 				<th scope="col" class="product-thumbnail"><span class="screen-reader-text"><?php esc_html_e( 'Thumbnail image', 'woocommerce' ); ?></span></th>
 				<th scope="col" class="product-name"><?php esc_html_e( 'Product', 'woocommerce' ); ?></th>
 				<th scope="col" class="product-price"><?php esc_html_e( 'Price', 'woocommerce' ); ?></th>
 				<th scope="col" class="product-quantity"><?php esc_html_e( 'Quantity', 'woocommerce' ); ?></th>
 				<th scope="col" class="product-subtotal"><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?></th>
+				<th scope="col" class="product-remove"><span class="screen-reader-text"><?php esc_html_e( 'Remove item', 'woocommerce' ); ?></span></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -72,26 +76,10 @@ do_action( 'woocommerce_before_cart' ); ?>
 					$product_name      = apply_filters( 'woocommerce_cart_item_name', $cart_item_name, $cart_item, $cart_item_key );
 					$product_permalink = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
 					?>
-					<tr class="woocommerce-cart-form__cart-item <?php echo esc_attr( apply_filters( 'woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key ) ); ?>">
-
-						<td class="product-remove">
-							<?php
-								echo apply_filters( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-									'woocommerce_cart_item_remove_link',
-									sprintf(
-										'<a role="button" href="%s" class="remove" aria-label="%s" data-product_id="%s" data-product_sku="%s">&times;</a>',
-										esc_url( wc_get_cart_remove_url( $cart_item_key ) ),
-										/* translators: %s is the product name */
-										esc_attr( sprintf( __( 'Remove %s from cart', 'woocommerce' ), wp_strip_all_tags( $product_name ) ) ),
-										esc_attr( $product_id ),
-										esc_attr( $_product->get_sku() )
-									),
-									$cart_item_key
-								);
-							?>
-						</td>
+					<tr class="woocommerce-cart-form__cart-item <?php echo esc_attr( apply_filters( 'woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key ) ); ?>" data-cart-item-key="<?php echo esc_attr( $cart_item_key ); ?>">
 
 						<td class="product-thumbnail">
+						<div class="cart-product-image aspect-[3/4] w-[72px] overflow-hidden bg-[#BAA89A]">
 						<?php
 						/**
 						 * Filter the product thumbnail displayed in the WooCommerce cart.
@@ -114,6 +102,7 @@ do_action( 'woocommerce_before_cart' ); ?>
 							printf( '<a href="%s">%s</a>', esc_url( $product_permalink ), $thumbnail ); // PHPCS: XSS ok.
 						}
 						?>
+						</div>
 						</td>
 
 						<td role="rowheader" class="product-name" data-title="<?php esc_attr_e( 'Product', 'woocommerce' ); ?>">
@@ -193,6 +182,23 @@ do_action( 'woocommerce_before_cart' ); ?>
 								echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // PHPCS: XSS ok.
 							?>
 						</td>
+
+						<td class="product-remove">
+							<?php
+								echo apply_filters( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+									'woocommerce_cart_item_remove_link',
+									sprintf(
+										'<a role="button" href="%s" class="remove" aria-label="%s" data-product_id="%s" data-product_sku="%s">&times;</a>',
+										esc_url( wc_get_cart_remove_url( $cart_item_key ) ),
+										/* translators: %s is the product name */
+										esc_attr( sprintf( __( 'Remove %s from cart', 'woocommerce' ), wp_strip_all_tags( $product_name ) ) ),
+										esc_attr( $product_id ),
+										esc_attr( $_product->get_sku() )
+									),
+									$cart_item_key
+								);
+							?>
+						</td>
 					</tr>
 					<?php
 				}
@@ -204,14 +210,7 @@ do_action( 'woocommerce_before_cart' ); ?>
 			<tr class="woocommerce-cart-form__actions">
 				<td colspan="6" class="actions">
 
-					<?php if ( wc_coupons_enabled() ) { ?>
-						<div class="coupon">
-							<label for="coupon_code" class="screen-reader-text"><?php esc_html_e( 'Coupon:', 'woocommerce' ); ?></label> <input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="<?php esc_attr_e( 'Coupon code', 'woocommerce' ); ?>" /> <button type="submit" class="button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>" name="apply_coupon" value="<?php esc_attr_e( 'Apply coupon', 'woocommerce' ); ?>"><?php esc_html_e( 'Apply coupon', 'woocommerce' ); ?></button>
-							<?php do_action( 'woocommerce_cart_coupon' ); ?>
-						</div>
-					<?php } ?>
-
-					<button type="submit" class="button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>" name="update_cart" value="<?php esc_attr_e( 'Update cart', 'woocommerce' ); ?>"><?php esc_html_e( 'Update cart', 'woocommerce' ); ?></button>
+					<button type="submit" class="button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>" name="update_cart" value="<?php esc_attr_e( 'Update cart', 'woocommerce' ); ?>" data-cart-update-fallback><?php esc_html_e( 'Update cart', 'woocommerce' ); ?></button>
 
 					<?php do_action( 'woocommerce_cart_actions' ); ?>
 
@@ -227,7 +226,7 @@ do_action( 'woocommerce_before_cart' ); ?>
 
 <?php do_action( 'woocommerce_before_cart_collaterals' ); ?>
 
-	<div class="cart-collaterals min-w-0 border border-ink/10 bg-[#F8F7F5] p-5 lg:sticky lg:top-8 lg:p-7">
+	<div class="cart-collaterals min-w-0 rounded border border-ink/10 bg-[#F8F7F5] p-5 shadow-[0_4px_18px_rgba(42,55,67,0.04)] lg:sticky lg:top-24 lg:p-7">
 	<?php
 		/**
 		 * Cart collaterals hook.
@@ -237,6 +236,8 @@ do_action( 'woocommerce_before_cart' ); ?>
 		 */
 		do_action( 'woocommerce_cart_collaterals' );
 	?>
+		<p class="mt-4 border-t border-ink/10 pt-4 text-[13px] leading-relaxed text-ink/70">Plaćanje pouzećem. Porudžbinu plaćate kuriru prilikom preuzimanja paketa.</p>
+		<a class="mt-4 inline-flex min-h-11 items-center text-[11px] uppercase tracking-[0.12em] text-ink/70 underline underline-offset-4 transition hover:text-ink" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">Nastavi kupovinu</a>
 </div>
 	</div>
 </section>

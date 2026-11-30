@@ -97,6 +97,7 @@ if ( $show_downloads ) {
 				'shipping' => 'Isporuka:',
 				'tax'      => 'Porez:',
 				'total'    => 'Ukupno:',
+				'payment_method' => 'Način plaćanja:',
 			);
 			foreach ( $order->get_order_item_totals() as $key => $total ) {
 				$total_type  = isset( $total['type'] ) ? $total['type'] : '';

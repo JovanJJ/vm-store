@@ -1,5 +1,36 @@
 <?php
 
+/** Keep native WooCommerce cart interface strings in Serbian Latin. */
+function fishing_store_cart_translations( $translation, $text, $domain ) {
+	$is_cart_request = function_exists( 'is_cart' ) && is_cart();
+	$is_cart_ajax     = function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() && ! empty( $_POST['cart_page'] );
+	if ( 'woocommerce' !== $domain || ( ! $is_cart_request && ! $is_cart_ajax ) ) {
+		return $translation;
+	}
+
+	$labels = array(
+		'Remove item'          => 'Ukloni proizvod',
+		'Remove %s from cart'  => 'Ukloni %s iz korpe',
+		'Thumbnail image'      => 'Slika proizvoda',
+		'Product'              => 'Proizvod',
+		'Price'                => 'Cena',
+		'Quantity'             => 'Količina',
+		'Subtotal'             => 'Međuzbir',
+		'Coupon:'              => 'Kupon:',
+		'Coupon code'          => 'Kod kupona',
+		'Apply coupon'         => 'Primeni kupon',
+		'Update cart'          => 'Ažuriraj korpu',
+		'Cart totals'          => 'Pregled korpe',
+		'Shipping'             => 'Dostava',
+		'Total'                => 'Ukupno',
+		'Proceed to checkout'  => 'Završi kupovinu',
+		'(estimated for %s)'   => '(procenjeno za %s)',
+	);
+
+	return isset( $labels[ $text ] ) ? $labels[ $text ] : $translation;
+}
+add_filter( 'gettext', 'fishing_store_cart_translations', 20, 3 );
+
 function fishing_store_cart_contents_count()
 {
 	if (function_exists('WC') && WC()->cart) {
@@ -145,6 +176,15 @@ function fishing_store_render_cart_drawer()
 }
 add_action('wp_footer', 'fishing_store_render_cart_drawer', 20);
 
+/** Return refreshed drawer fragments and, when requested, the native cart page. */
+function fishing_store_cart_ajax_fragments( $include_cart_page = false ) {
+	$fragments = apply_filters( 'woocommerce_add_to_cart_fragments', array() );
+	if ( $include_cart_page && shortcode_exists( 'woocommerce_cart' ) ) {
+		$fragments['[data-cart-page]'] = do_shortcode( '[woocommerce_cart]' );
+	}
+	return $fragments;
+}
+
 function fishing_store_cart_drawer_ajax()
 {
 	if (! check_ajax_referer('fishing_store_cart_drawer', 'nonce', false)) {
@@ -156,6 +196,7 @@ function fishing_store_cart_drawer_ajax()
 
 	$operation = isset($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : '';
 	$key       = isset($_POST['cart_item_key']) ? wc_clean(wp_unslash($_POST['cart_item_key'])) : '';
+	$include_cart_page = ! empty( $_POST['cart_page'] );
 	$cart      = WC()->cart;
 
 	if ('update' === $operation) {
@@ -181,7 +222,7 @@ function fishing_store_cart_drawer_ajax()
 	}
 
 	wp_send_json_success(array(
-		'fragments'  => apply_filters('woocommerce_add_to_cart_fragments', array()),
+		'fragments'  => fishing_store_cart_ajax_fragments( $include_cart_page ),
 		'cart_count' => $cart->get_cart_contents_count(),
 		'cart_hash'  => $cart->get_cart_hash(),
 	));

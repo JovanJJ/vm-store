@@ -144,6 +144,22 @@
     @apply text-[14px] text-ink;
   }
 
+  .woocommerce-cart.cart-auto-update .woocommerce-cart-form__actions button[name="update_cart"] {
+    @apply hidden;
+  }
+
+  .woocommerce-cart.cart-auto-update .woocommerce-cart-form input.qty {
+    @apply transition-opacity;
+  }
+
+  .woocommerce-cart [data-cart-page].cart-auto-update-pending .cart-collaterals .wc-proceed-to-checkout a[aria-disabled="true"] {
+    @apply pointer-events-none cursor-wait opacity-60;
+  }
+
+  .woocommerce-cart .woocommerce-cart-form__contents tbody {
+    @apply divide-y divide-ink/10;
+  }
+
   .woocommerce-cart .woocommerce-cart-form__contents thead {
     @apply border-b border-ink/15 text-left text-[11px] uppercase tracking-[0.12em] text-ink/60;
   }
@@ -160,8 +176,20 @@
     @apply px-3 py-5 align-middle;
   }
 
+  .woocommerce-cart .woocommerce-cart-form__cart-item .product-thumbnail,
+  .woocommerce-cart .woocommerce-cart-form__cart-item .product-name,
+  .woocommerce-cart .woocommerce-cart-form__cart-item .product-price,
+  .woocommerce-cart .woocommerce-cart-form__cart-item .product-quantity,
+  .woocommerce-cart .woocommerce-cart-form__cart-item .product-subtotal {
+    text-align: left;
+  }
+
+  .woocommerce-cart .woocommerce-cart-form__cart-item .product-remove {
+    @apply w-10 text-right;
+  }
+
   .woocommerce-cart .product-thumbnail img {
-    @apply h-auto w-[72px] object-cover;
+    @apply block h-full w-full object-contain;
   }
 
   .woocommerce-cart .product-remove .remove {
@@ -190,14 +218,6 @@
 
   .woocommerce-cart .woocommerce-cart-form__actions .actions {
     @apply flex flex-wrap items-center justify-between gap-3 px-0 py-5;
-  }
-
-  .woocommerce-cart .coupon {
-    @apply flex flex-wrap gap-2;
-  }
-
-  .woocommerce-cart .coupon input {
-    @apply h-11 min-w-0 flex-1 border border-ink/20 bg-white px-3 text-[14px] text-ink;
   }
 
   .woocommerce-cart .button,
@@ -231,20 +251,6 @@
     @apply border-b-0 pt-5 text-[16px] font-semibold text-ink;
   }
 
-  .woocommerce-cart .shipping-calculator-button {
-    @apply text-[12px] text-ink underline underline-offset-2;
-  }
-
-  .woocommerce-cart .woocommerce-shipping-destination,
-  .woocommerce-cart .woocommerce-shipping-calculator {
-    @apply mt-2 text-[12px] leading-relaxed text-ink/60;
-  }
-
-  .woocommerce-cart .woocommerce-shipping-calculator select,
-  .woocommerce-cart .woocommerce-shipping-calculator input {
-    @apply mt-1 min-h-10 w-full border border-ink/20 bg-white px-2 text-[13px];
-  }
-
   .woocommerce-cart .wc-proceed-to-checkout {
     @apply mt-5;
   }
@@ -275,6 +281,10 @@
       @apply col-start-1 row-span-4 row-start-1;
     }
 
+    .woocommerce-cart .woocommerce-cart-form__cart-item .cart-product-image {
+      @apply w-[84px];
+    }
+
     .woocommerce-cart .woocommerce-cart-form__cart-item .product-thumbnail img {
       @apply w-[84px];
     }
@@ -290,7 +300,7 @@
     .woocommerce-cart .woocommerce-cart-form__cart-item .product-price,
     .woocommerce-cart .woocommerce-cart-form__cart-item .product-quantity,
     .woocommerce-cart .woocommerce-cart-form__cart-item .product-subtotal {
-      @apply col-start-2 flex items-center justify-between gap-3 py-2 text-[13px];
+      @apply col-start-2 flex items-center justify-start gap-3 py-2 text-left text-[13px];
     }
 
     .woocommerce-cart .woocommerce-cart-form__cart-item .product-price::before,
@@ -322,11 +332,6 @@
       @apply items-stretch;
     }
 
-    .woocommerce-cart .coupon {
-      @apply w-full;
-    }
-
-    .woocommerce-cart .coupon .button,
     .woocommerce-cart .woocommerce-cart-form__actions > .button,
     .woocommerce-cart .woocommerce-cart-form__actions button[name="update_cart"] {
       @apply w-full;
@@ -344,7 +349,7 @@
 
   .woocommerce-checkout .woocommerce-billing-fields h3,
   .woocommerce-checkout .woocommerce-additional-fields h3 {
-    @apply mb-4 mt-7 text-[17px] font-medium;
+    @apply mb-4 mt-7 border-b border-ink/10 pb-3 text-[17px] font-medium;
   }
 
   .woocommerce-checkout .woocommerce-billing-fields h3 {
@@ -360,17 +365,26 @@
   }
 
   .woocommerce-checkout .form-row label {
-    @apply mb-1.5 block text-[13px] text-ink/80;
+    @apply mb-1.5 block text-[13px] font-medium text-ink/80;
   }
 
   .woocommerce-checkout .form-row .required {
-    @apply text-[#A33A2B] no-underline;
+    @apply ml-0.5 text-[#A33A2B] no-underline;
+  }
+
+  .woocommerce-checkout .form-row .optional {
+    @apply ml-1 text-[11px] font-normal text-ink/50;
   }
 
   .woocommerce-checkout .input-text,
   .woocommerce-checkout select,
   .woocommerce-checkout textarea {
-    @apply min-h-11 w-full rounded-none border border-ink/20 bg-white px-3 text-[14px] text-ink outline-none transition focus:border-ink/60 focus:ring-1 focus:ring-ink/20;
+    @apply min-h-11 w-full rounded border border-ink/15 bg-white px-3 text-[14px] text-ink shadow-sm shadow-ink/5 outline-none transition placeholder:text-ink/35 hover:border-ink/30 focus:border-ink/60 focus:ring-2 focus:ring-ink/10;
+  }
+
+  .woocommerce-checkout .input-text::placeholder,
+  .woocommerce-checkout textarea::placeholder {
+    @apply text-ink/40;
   }
 
   .woocommerce-checkout textarea {
@@ -379,7 +393,21 @@
 
   .woocommerce-checkout .woocommerce-invalid .input-text,
   .woocommerce-checkout .woocommerce-invalid select {
-    @apply border-[#A33A2B];
+    @apply border-[#A33A2B] focus:border-[#A33A2B] focus:ring-[#A33A2B]/10;
+  }
+
+  .woocommerce-checkout .woocommerce-invalid-required-field label,
+  .woocommerce-checkout .woocommerce-invalid-email label {
+    @apply text-[#8D3024];
+  }
+
+  .woocommerce-checkout .woocommerce-NoticeGroup .woocommerce-error li,
+  .woocommerce-checkout .woocommerce-error li {
+    @apply mb-1 last:mb-0;
+  }
+
+  .woocommerce-checkout .checkout-customer-details .woocommerce-account-fields {
+    @apply mt-5 border-t border-ink/10 pt-4;
   }
 
   .woocommerce-checkout .woocommerce-NoticeGroup,
@@ -403,6 +431,18 @@
 
   .woocommerce-checkout-review-order-table tbody tr {
     @apply border-b border-ink/10;
+  }
+
+  .woocommerce-checkout-review-order-table .checkout-review-item__image img {
+    @apply block h-full w-full object-contain;
+  }
+
+  .woocommerce-checkout-review-order-table .product-name {
+    @apply w-full;
+  }
+
+  .woocommerce-checkout-review-order-table .product-total {
+    @apply whitespace-nowrap;
   }
 
   .woocommerce-checkout-review-order-table td,

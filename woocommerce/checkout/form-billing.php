@@ -19,15 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="woocommerce-billing-fields">
-	<?php if ( wc_ship_to_billing_address_only() && WC()->cart->needs_shipping() ) : ?>
-
-		<h3>Adresa za dostavu</h3>
-
-	<?php else : ?>
-
-		<h3>Kontakt podaci</h3>
-
-	<?php endif; ?>
+	<h3>Informacije za dostavu</h3>
 
 	<?php do_action( 'woocommerce_before_checkout_billing_form', $checkout ); ?>
 

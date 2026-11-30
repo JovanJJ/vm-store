@@ -12,6 +12,10 @@
  * @package fishing-store
  */
 
+$is_checkout_page = function_exists( 'is_checkout' ) && is_checkout();
+$is_cart_page     = function_exists( 'is_cart' ) && is_cart();
+$is_store_page    = $is_checkout_page || $is_cart_page;
+
 get_header();
 ?>
 
@@ -21,10 +25,25 @@ get_header();
 		while ( have_posts() ) :
 			the_post();
 
-			get_template_part( 'template-parts/content', 'page' );
+			if ( $is_checkout_page ) {
+				// Always use the classic checkout so this theme's WooCommerce
+				// template overrides and checkout styles are applied consistently,
+				// even if the saved page content contains the Checkout Block.
+				if ( shortcode_exists( 'woocommerce_checkout' ) ) {
+					echo do_shortcode( '[woocommerce_checkout]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Native WooCommerce shortcode renders checkout markup.
+				}
+			} elseif ( $is_cart_page ) {
+				// Always use the classic cart so the theme's cart template and
+				// Serbian labels render even if the saved page contains a Cart Block.
+				if ( shortcode_exists( 'woocommerce_cart' ) ) {
+					echo do_shortcode( '[woocommerce_cart]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Native WooCommerce shortcode renders cart markup.
+				}
+			} else {
+				get_template_part( 'template-parts/content', 'page' );
+			}
 
 			// If comments are open or we have at least one comment, load up the comment template.
-			if ( comments_open() || get_comments_number() ) :
+			if ( ! $is_store_page && ( comments_open() || get_comments_number() ) ) :
 				comments_template();
 			endif;
 
@@ -34,5 +53,8 @@ get_header();
 	</main><!-- #main -->
 
 <?php
-get_sidebar();
+if ( ! $is_store_page ) {
+	get_sidebar();
+}
+
 get_footer();

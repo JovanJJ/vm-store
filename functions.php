@@ -161,8 +161,11 @@ function fishing_store_is_product_view()
 function fishing_store_scripts()
 {
 	$is_product_view = fishing_store_is_product_view();
+	$is_checkout_view = function_exists('is_checkout') && is_checkout();
+	$is_cart_view = function_exists('is_cart') && is_cart();
+	$is_club_tees_view = is_page('klupske-majice');
 
-	if (! is_front_page() && ! $is_product_view) {
+	if (! is_front_page() && ! $is_product_view && ! $is_checkout_view && ! $is_cart_view && ! $is_club_tees_view) {
 		wp_enqueue_style('fishing-store-style', get_stylesheet_uri(), array(), _S_VERSION);
 		wp_style_add_data('fishing-store-style', 'rtl', 'replace');
 	}
@@ -194,6 +197,28 @@ function fishing_store_scripts()
 			'nonce'   => wp_create_nonce('fishing_store_cart_drawer'),
 		)
 	);
+
+	if ( $is_club_tees_view ) {
+		$club_inquiry_js = get_template_directory() . '/js/club-inquiry.js';
+		wp_enqueue_script(
+			'fishing-store-club-inquiry',
+			get_template_directory_uri() . '/js/club-inquiry.js',
+			array(),
+			file_exists( $club_inquiry_js ) ? filemtime( $club_inquiry_js ) : _S_VERSION,
+			true
+		);
+	}
+
+	if ( $is_checkout_view ) {
+		$checkout_localization_js = get_template_directory() . '/js/checkout-localization.js';
+		wp_enqueue_script(
+			'fishing-store-checkout-localization',
+			get_template_directory_uri() . '/js/checkout-localization.js',
+			array(),
+			file_exists( $checkout_localization_js ) ? filemtime( $checkout_localization_js ) : _S_VERSION,
+			true
+		);
+	}
 
 	if ($is_product_view) {
 		$product_detail_js = get_template_directory() . '/js/product-detail.js';
@@ -231,14 +256,17 @@ function fishing_store_scripts()
 add_action('wp_enqueue_scripts', 'fishing_store_scripts');
 
 /**
- * Keep the custom product archive free of WooCommerce's default styles.
+ * Keep custom product, cart, and checkout layouts free of conflicting default styles.
  *
- * The archive template is built entirely with Tailwind, so WooCommerce's
- * stylesheets would conflict with the utility classes.
+ * These templates use Tailwind for their layout, so WooCommerce's default
+ * stylesheets would conflict with the custom utility classes.
  */
 function fishing_store_dequeue_product_archive_styles()
 {
-	if (! fishing_store_is_product_view()) {
+	$is_checkout_view = function_exists('is_checkout') && is_checkout();
+	$is_cart_view = function_exists('is_cart') && is_cart();
+	$is_club_tees_view = is_page('klupske-majice');
+	if (! fishing_store_is_product_view() && ! $is_checkout_view && ! $is_cart_view && ! $is_club_tees_view) {
 		return;
 	}
 
@@ -277,6 +305,9 @@ require get_template_directory() . '/inc/cart.php';
  * WooCommerce classic checkout defaults and presentation.
  */
 require get_template_directory() . '/inc/checkout.php';
+
+/** Secure inquiry handling for the dedicated fishing-club T-shirt page. */
+require get_template_directory() . '/inc/club-inquiries.php';
 
 /**
  * Custom template tags for this theme.

@@ -39,6 +39,8 @@ $utility_bar_classes = $is_overlay
 $nav_bar_height = $is_overlay ? 'h-16 lg:h-[92px]' : 'h-[60px] lg:h-[59px]';
 
 $home_url = home_url( '/' );
+$club_tees_page = get_page_by_path( 'klupske-majice' );
+$club_tees_url  = $club_tees_page ? get_permalink( $club_tees_page ) : home_url( '/klupske-majice/' );
 
 $header_images   = get_template_directory_uri() . '/themes/images';
 $clothing_images = array(
@@ -292,7 +294,8 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 				</div>
 
 				<nav class="hidden flex-1 grid-cols-[1fr_auto_1fr] items-center text-[14px] lg:grid" aria-label="Main">
-					<div class="flex items-center justify-end gap-7 pr-10">
+					<div class="flex items-center justify-end gap-5 pr-6">
+						<a href="<?php echo esc_url( $club_tees_url ); ?>" class="nav-link-underline">Klupske majice</a>
 						<a href="#" class="flex items-center gap-1.5">Novo <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
 						<a href="#" id="clothingMenuTrigger" class="nav-link-underline flex items-center gap-1.5" aria-expanded="false" aria-controls="clothingMenuPanel">Odeca <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
 						<a href="#">Akcija</a>
@@ -375,6 +378,7 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 				<button class="p-1" data-close-menu aria-label="Close menu"><svg class="h-5 w-5"><use href="#i-close"/></svg></button>
 			</div>
 			<nav class="mt-8 flex flex-col gap-5 text-[17px]" aria-label="Mobile">
+				<a href="<?php echo esc_url( $club_tees_url ); ?>" class="border-b border-black/10 pb-4">Klupske majice</a>
 				<a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">New <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
 				<a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">Clothing <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
 				<a href="#" class="border-b border-black/10 pb-4">Sale</a>
