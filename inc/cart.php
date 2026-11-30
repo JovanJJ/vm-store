@@ -38,10 +38,156 @@ function fishing_store_cart_count_html($count = null)
 function fishing_store_cart_count_fragment($fragments)
 {
 	$fragments['#fishing-store-cart-count'] = fishing_store_cart_count_html();
+	$fragments['#fishing-store-cart-drawer'] = fishing_store_cart_drawer_html();
 
 	return $fragments;
 }
 add_filter('woocommerce_add_to_cart_fragments', 'fishing_store_cart_count_fragment');
+
+/**
+ * Render current WooCommerce cart contents for the global drawer.
+ *
+ * @return string Drawer contents HTML.
+ */
+function fishing_store_cart_drawer_contents_html()
+{
+	if (! function_exists('WC') || ! WC()->cart) {
+		return '<p class="px-6 py-10 text-center text-sm text-ink/65">Korpa trenutno nije dostupna.</p>';
+	}
+
+	$cart = WC()->cart;
+	if ($cart->is_empty()) {
+		return '<div class="px-6 py-12 text-center"><p class="text-base">Vaša korpa je prazna.</p><p class="mt-2 text-sm text-ink/60">Dodajte proizvod i pojaviće se ovde.</p></div>';
+	}
+
+	ob_start();
+	foreach ($cart->get_cart() as $cart_item_key => $cart_item) {
+		$product = isset($cart_item['data']) ? $cart_item['data'] : false;
+		if (! $product || ! $product->exists() || empty($cart_item['quantity'])) {
+			continue;
+		}
+
+		$product_id = $cart_item['product_id'];
+		$thumbnail  = $product->get_image('woocommerce_thumbnail', array('class' => 'h-full w-full object-cover', 'loading' => 'lazy'));
+		$item_data  = wc_get_formatted_cart_item_data($cart_item);
+		$quantity   = (int) $cart_item['quantity'];
+		$min        = $product->is_sold_individually() ? 1 : max(0, $product->get_min_purchase_quantity());
+		$max        = $product->get_max_purchase_quantity();
+		?>
+		<article class="flex gap-4 border-b border-ink/10 py-5" data-cart-item data-cart-key="<?php echo esc_attr($cart_item_key); ?>">
+			<a class="block h-28 w-[84px] shrink-0 overflow-hidden bg-[#f4f3f1]" href="<?php echo esc_url($product->get_permalink($cart_item)); ?>" tabindex="-1" aria-hidden="true"><?php echo wp_kses_post($thumbnail); ?></a>
+			<div class="min-w-0 flex-1">
+				<div class="flex items-start justify-between gap-3">
+					<a class="text-[15px] leading-snug" href="<?php echo esc_url($product->get_permalink($cart_item)); ?>"><?php echo esc_html($product->get_name()); ?></a>
+					<button type="button" class="shrink-0 p-1 text-[12px] text-ink/55 underline underline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" data-cart-remove aria-label="Ukloni <?php echo esc_attr($product->get_name()); ?> iz korpe">Ukloni</button>
+				</div>
+				<?php if ($item_data) : ?>
+					<div class="mt-1 text-[12px] leading-relaxed text-ink/60"><?php echo wp_kses_post($item_data); ?></div>
+				<?php endif; ?>
+				<div class="mt-3 flex items-center justify-between gap-3">
+					<div class="inline-flex h-9 items-center border border-ink/20" aria-label="Količina proizvoda">
+						<button type="button" class="h-full w-9 text-lg leading-none hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-ink" data-cart-quantity-step="-1" aria-label="Smanji količinu">−</button>
+						<input class="h-full w-10 border-0 bg-transparent p-0 text-center text-sm focus:outline-none" type="number" inputmode="numeric" data-cart-quantity value="<?php echo esc_attr($quantity); ?>" min="<?php echo esc_attr($min); ?>" <?php echo $max > 0 ? 'max="' . esc_attr($max) . '"' : ''; ?> aria-label="Količina za <?php echo esc_attr($product->get_name()); ?>">
+						<button type="button" class="h-full w-9 text-lg leading-none hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-ink" data-cart-quantity-step="1" aria-label="Povećaj količinu">+</button>
+					</div>
+					<span class="text-[14px] font-medium"><?php echo wp_kses_post($cart->get_product_subtotal($product, $quantity)); ?></span>
+				</div>
+			</div>
+		</article>
+		<?php
+	}
+
+	return ob_get_clean();
+}
+
+/**
+ * Render the reusable cart drawer shell and current WooCommerce cart data.
+ *
+ * @return string Drawer HTML.
+ */
+function fishing_store_cart_drawer_html()
+{
+	$cart         = function_exists('WC') && WC()->cart ? WC()->cart : null;
+	$subtotal     = $cart ? $cart->get_cart_subtotal() : (function_exists('wc_price') ? wc_price(0) : '');
+	$cart_url     = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/');
+	$checkout_url = function_exists('wc_get_checkout_url') ? wc_get_checkout_url() : home_url('/');
+
+	ob_start();
+	?>
+	<div id="fishing-store-cart-drawer" class="fixed inset-0 z-[100] invisible" data-cart-drawer aria-hidden="true">
+		<button type="button" class="absolute inset-0 h-full w-full bg-ink/45 opacity-0 transition-opacity duration-300" data-cart-overlay tabindex="-1" aria-label="Zatvori korpu"></button>
+		<aside class="absolute inset-y-0 right-0 flex w-full max-w-[440px] translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out" data-cart-panel role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" tabindex="-1">
+			<header class="flex items-center justify-between border-b border-ink/10 px-6 py-5">
+				<h2 id="cart-drawer-title" class="text-[20px]">Vaša korpa <span class="ml-1 text-[14px] text-ink/55" data-drawer-count>(<?php echo esc_html(fishing_store_cart_contents_count()); ?>)</span></h2>
+				<button type="button" class="p-2 text-2xl leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" data-cart-close aria-label="Zatvori korpu">&times;</button>
+			</header>
+			<div class="min-h-0 flex-1 overflow-y-auto px-6" data-cart-items aria-live="polite" aria-busy="false">
+				<p class="hidden py-3 text-center text-[12px] text-ink/60" data-cart-loading role="status">Korpa se ažurira…</p>
+				<?php echo fishing_store_cart_drawer_contents_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Product/cart markup is escaped by WooCommerce and this template. ?>
+			</div>
+			<footer class="border-t border-ink/10 px-6 pb-6 pt-5">
+				<p class="mb-3 hidden text-[13px] text-[#A33A2B]" data-cart-error role="status" aria-live="assertive" tabindex="-1"></p>
+				<div class="flex items-center justify-between text-[15px]"><span>Međuzbir</span><span class="font-medium" data-cart-subtotal><?php echo wp_kses_post($subtotal); ?></span></div>
+				<p class="mt-2 text-[12px] leading-relaxed text-ink/55">Troškovi isporuke i porezi obračunavaju se prilikom završetka kupovine.</p>
+				<a class="mt-5 flex h-12 w-full items-center justify-center rounded bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-ink/90" href="<?php echo esc_url($checkout_url); ?>">Završi kupovinu</a>
+				<a class="mt-3 flex h-11 w-full items-center justify-center border border-ink/25 px-5 text-[11px] uppercase tracking-[0.16em] transition hover:border-ink" href="<?php echo esc_url($cart_url); ?>">Pogledaj korpu</a>
+				<button type="button" class="mt-3 w-full py-2 text-[13px] underline underline-offset-4" data-cart-continue>Nastavi kupovinu</button>
+			</footer>
+		</aside>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+
+function fishing_store_render_cart_drawer()
+{
+	echo fishing_store_cart_drawer_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Drawer renderer escapes its dynamic output.
+}
+add_action('wp_footer', 'fishing_store_render_cart_drawer', 20);
+
+function fishing_store_cart_drawer_ajax()
+{
+	if (! check_ajax_referer('fishing_store_cart_drawer', 'nonce', false)) {
+		wp_send_json_error(array('message' => 'Sesija je istekla. Osvežite stranicu.'), 403);
+	}
+	if (! function_exists('WC') || ! WC()->cart) {
+		wp_send_json_error(array('message' => 'Korpa trenutno nije dostupna.'), 500);
+	}
+
+	$operation = isset($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : '';
+	$key       = isset($_POST['cart_item_key']) ? wc_clean(wp_unslash($_POST['cart_item_key'])) : '';
+	$cart      = WC()->cart;
+
+	if ('update' === $operation) {
+		$quantity = isset($_POST['quantity']) ? wc_stock_amount(wp_unslash($_POST['quantity'])) : 0;
+		$items    = $cart->get_cart();
+		if (! isset($items[$key])) {
+			wp_send_json_error(array('message' => 'Proizvod više nije u korpi.'), 404);
+		}
+		$product = $items[$key]['data'];
+		$min     = $product->is_sold_individually() ? 1 : max(0, $product->get_min_purchase_quantity());
+		$max     = $product->get_max_purchase_quantity();
+		if ($quantity < $min || ($max > 0 && $quantity > $max)) {
+			wp_send_json_error(array('message' => 'Izabrana količina nije dostupna.'), 400);
+		}
+		$cart->set_quantity($key, $quantity, true);
+	} elseif ('remove' === $operation) {
+		if (! isset($cart->get_cart()[$key])) {
+			wp_send_json_error(array('message' => 'Proizvod više nije u korpi.'), 404);
+		}
+		$cart->remove_cart_item($key);
+	} else {
+		wp_send_json_error(array('message' => 'Zahtev nije ispravan.'), 400);
+	}
+
+	wp_send_json_success(array(
+		'fragments'  => apply_filters('woocommerce_add_to_cart_fragments', array()),
+		'cart_count' => $cart->get_cart_contents_count(),
+		'cart_hash'  => $cart->get_cart_hash(),
+	));
+}
+add_action('wp_ajax_fishing_store_cart_drawer', 'fishing_store_cart_drawer_ajax');
+add_action('wp_ajax_nopriv_fishing_store_cart_drawer', 'fishing_store_cart_drawer_ajax');
 
 function fishing_store_add_to_cart_error_message($message)
 {
@@ -104,6 +250,28 @@ function fishing_store_add_to_cart_ajax()
 		}
 
 		$purchasable_product = $variation_product;
+
+		// Confirm the submitted attribute values match the selected variation. The
+		// cart still performs the final stock and purchasability validation.
+		$expected_attributes = $variation_product->get_variation_attributes();
+		foreach ($variation as $attribute_name => $selected_value) {
+			if (isset($expected_attributes[$attribute_name]) && '' !== $expected_attributes[$attribute_name] && (string) $selected_value !== (string) $expected_attributes[$attribute_name]) {
+				wp_send_json_error(array('message' => 'Izabrana kombinacija nije dostupna.'), 400);
+			}
+		}
+	}
+
+	if ($product->is_type('variable')) {
+		$required_attributes = $product->get_variation_attributes();
+		foreach ($required_attributes as $attribute_name => $options) {
+			$key = 'attribute_' . sanitize_title($attribute_name);
+			if (taxonomy_exists($attribute_name)) {
+				$key = 'attribute_' . $attribute_name;
+			}
+			if (! isset($variation[$key]) || '' === (string) $variation[$key]) {
+				wp_send_json_error(array('message' => 'Izaberite sve opcije proizvoda.'), 400);
+			}
+		}
 	}
 
 	$min_quantity = $purchasable_product->get_min_purchase_quantity();

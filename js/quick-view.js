@@ -19,7 +19,7 @@
 		document.body.classList.add( 'quick-view-open' );
 
 		content.scrollTop = 0;
-		content.innerHTML = '<p class="py-16 text-center text-[15px] text-ink/70">Loading&hellip;</p>';
+		content.innerHTML = '<p class="py-16 text-center text-[15px] text-ink/70">Učitavanje&hellip;</p>';
 
 		const closeButton = modal.querySelector( '[data-quick-view-close]' );
 
@@ -94,7 +94,7 @@
 					return;
 				}
 
-				content.innerHTML = '<p class="py-16 text-center text-[15px] text-ink/70">Unable to load product.</p>';
+				content.innerHTML = '<p class="py-16 text-center text-[15px] text-ink/70">Nije moguće učitati proizvod.</p>';
 			} );
 	};
 

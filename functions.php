@@ -178,6 +178,23 @@ function fishing_store_scripts()
 
 	wp_enqueue_script('fishing-store-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
 
+	$cart_drawer_js = get_template_directory() . '/js/cart-drawer.js';
+	wp_enqueue_script(
+		'fishing-store-cart-drawer',
+		get_template_directory_uri() . '/js/cart-drawer.js',
+		array(),
+		file_exists($cart_drawer_js) ? filemtime($cart_drawer_js) : _S_VERSION,
+		true
+	);
+	wp_localize_script(
+		'fishing-store-cart-drawer',
+		'fishingStoreCartDrawer',
+		array(
+			'ajaxUrl' => admin_url('admin-ajax.php'),
+			'nonce'   => wp_create_nonce('fishing_store_cart_drawer'),
+		)
+	);
+
 	if ($is_product_view) {
 		$product_detail_js = get_template_directory() . '/js/product-detail.js';
 
@@ -255,6 +272,11 @@ require get_template_directory() . '/inc/custom-header.php';
 require get_template_directory() . '/inc/quick-view.php';
 
 require get_template_directory() . '/inc/cart.php';
+
+/**
+ * WooCommerce classic checkout defaults and presentation.
+ */
+require get_template_directory() . '/inc/checkout.php';
 
 /**
  * Custom template tags for this theme.

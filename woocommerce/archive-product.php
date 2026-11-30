@@ -71,10 +71,10 @@
 						<button type="button"
 							class="quick-view-trigger pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 cursor-pointer bg-[#5B6670]/95 py-2 text-center text-[15px] text-white opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 lg:block"
 							data-quick-view="<?php echo esc_attr( $product->get_id() ); ?>"
-							aria-label="<?php echo esc_attr( sprintf( 'Quick View: %s', $product->get_name() ) ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( 'Brzi pregled: %s', $product->get_name() ) ); ?>"
 							aria-haspopup="dialog"
 							aria-controls="quickView">
-							Quick View
+							Brzi pregled
 						</button>
 					</div>
 
@@ -104,8 +104,8 @@
   <div id="quickView" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
     <div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]" data-quick-view-close></div>
 
-    <div role="dialog" aria-modal="true" aria-label="Quick View" class="absolute left-1/2 top-1/2 flex h-[90%] w-[92%] -translate-x-1/2 -translate-y-1/2 flex-col bg-white shadow-2xl lg:h-[80%] lg:w-[60%]">
-      <button type="button" data-quick-view-close aria-label="Close quick view" class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[22px] leading-none text-ink shadow-sm transition-colors hover:bg-cream lg:right-5 lg:top-5">
+    <div role="dialog" aria-modal="true" aria-label="Brzi pregled" class="absolute left-1/2 top-1/2 flex h-[90%] w-[92%] -translate-x-1/2 -translate-y-1/2 flex-col bg-white shadow-2xl lg:h-[80%] lg:w-[60%]">
+      <button type="button" data-quick-view-close aria-label="Zatvori brzi pregled" class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[22px] leading-none text-ink shadow-sm transition-colors hover:bg-cream lg:right-5 lg:top-5">
         &times;
       </button>
 

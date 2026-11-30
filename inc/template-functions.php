@@ -77,6 +77,19 @@ function fishing_store_is_size_attribute( $attribute_name, $label = '' ) {
  */
 function fishing_store_get_swatch_color( $term = null, $fallback_name = '' ) {
 	$name = $fallback_name;
+	$variation_name = $term instanceof WP_Term ? $term->name : $fallback_name;
+	$known_colors = array(
+		'bela'       => '#ECE9ED',
+		'crna'       => '#171617',
+		'roza'       => '#E999B6',
+		'siva'       => '#C7C5C7',
+		'maslinasta' => '#454029',
+	);
+	$normalized_name = strtolower( remove_accents( trim( (string) $variation_name ) ) );
+
+	if ( isset( $known_colors[ $normalized_name ] ) ) {
+		return $known_colors[ $normalized_name ];
+	}
 
 	if ( $term instanceof WP_Term ) {
 		$name = $term->name;

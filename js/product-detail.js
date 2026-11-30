@@ -1,3 +1,4 @@
+/* global fishingStoreCart */
 ( function() {
 	const findOption = function( select, value ) {
 		return Array.from( select.options ).find( function( option ) {
@@ -39,6 +40,20 @@
 		const input = form ? form.querySelector( 'input[name="variation_id"], input.variation_id' ) : null;
 
 		return input ? parseInt( input.value, 10 ) || 0 : 0;
+	};
+
+	const getSelectedAttributes = function( form ) {
+		const attributes = {};
+
+		if ( ! form ) {
+			return attributes;
+		}
+
+		form.querySelectorAll( 'select[name^="attribute_"]' ).forEach( function( select ) {
+			attributes[ select.name ] = select.value;
+		} );
+
+		return attributes;
 	};
 
 	const getQuantity = function( form ) {
@@ -99,6 +114,28 @@
 		if ( button ) {
 			button.setAttribute( 'aria-label', 0 === count ? 'Korpa je prazna' : 'Korpa, broj artikala: ' + count );
 		}
+	};
+
+	const applyCartFragments = function( fragments ) {
+		if ( ! fragments ) {
+			return;
+		}
+
+		Object.keys( fragments ).forEach( function( selector ) {
+			const current = document.querySelector( selector );
+
+			if ( ! current || 'string' !== typeof fragments[ selector ] ) {
+				return;
+			}
+
+			const template = document.createElement( 'template' );
+			template.innerHTML = fragments[ selector ].trim();
+			const replacement = template.content.firstElementChild;
+
+			if ( replacement ) {
+				current.replaceWith( replacement );
+			}
+		} );
 	};
 
 	const initVariationState = function( detail ) {
@@ -172,8 +209,20 @@
 			const thumb = variation.image_id ? thumbs.find( function( item ) {
 				return String( item.dataset.imageId ) === String( variation.image_id );
 			} ) : null;
-			const src = thumb ? thumb.dataset.src : ( variation.image && variation.image.src ? variation.image.src : '' );
-			const alt = thumb && thumb.querySelector( 'img' ) ? thumb.querySelector( 'img' ).alt : ( variation.image && variation.image.alt ? variation.image.alt : '' );
+			let src = '';
+			let alt = '';
+
+			if ( thumb ) {
+				src = thumb.dataset.src;
+			} else if ( variation.image && variation.image.src ) {
+				src = variation.image.src;
+			}
+
+			if ( thumb && thumb.querySelector( 'img' ) ) {
+				alt = thumb.querySelector( 'img' ).alt;
+			} else if ( variation.image && variation.image.alt ) {
+				alt = variation.image.alt;
+			}
 
 			if ( src ) {
 				image.removeAttribute( 'srcset' );
@@ -315,8 +364,15 @@
 				}
 
 				const quantity = getQuantity( form );
+				const attributes = getSelectedAttributes( form );
 				const body = new FormData( form );
 				body.delete( 'add-to-cart' );
+				body.set( 'product_id', String( getProductId( form ) ) );
+				body.set( 'variation_id', String( variationId ) );
+				body.set( 'quantity', String( quantity ) );
+				Object.keys( attributes ).forEach( function( name ) {
+					body.set( name, attributes[ name ] );
+				} );
 				body.append( 'action', 'fishing_store_add_to_cart' );
 				body.append( 'nonce', fishingStoreCart.nonce );
 
@@ -340,6 +396,7 @@
 						const count = parseInt( data.cart_count, 10 ) || 0;
 
 						setStatus( detail, data.message || messages.success || 'Proizvod je dodat u korpu.', 'success' );
+						applyCartFragments( data.fragments || {} );
 						updateCartCount( count );
 
 						if ( window.jQuery ) {
@@ -349,8 +406,9 @@
 						document.body.dispatchEvent( new CustomEvent( 'fishing-store:added-to-cart', {
 							detail: {
 								productId: getProductId( form ),
-								variationId: variationId,
-								quantity: quantity,
+								variationId,
+								quantity,
+								attributes,
 								cartCount: count,
 								cartHash: data.cart_hash || '',
 								cartUrl: data.cart_url || '',

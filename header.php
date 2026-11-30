@@ -315,7 +315,7 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 						<svg class="h-[22px] w-[22px]"><use href="#i-user"/></svg>
 					</button>
 					<?php $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ); ?>
-					<a href="<?php echo esc_url( $cart_url ); ?>" class="relative p-1" aria-label="<?php echo esc_attr( fishing_store_cart_aria_label() ); ?>" data-cart-button>
+					<a href="<?php echo esc_url( $cart_url ); ?>" class="relative p-1" aria-label="<?php echo esc_attr( fishing_store_cart_aria_label() ); ?>" data-cart-button aria-haspopup="dialog" aria-controls="fishing-store-cart-drawer">
 						<svg class="h-[22px] w-[22px]"><use href="#i-bag"/></svg>
 						<?php echo fishing_store_cart_count_html(); ?>
 					</a>
