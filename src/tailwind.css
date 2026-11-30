@@ -470,4 +470,62 @@
   .woocommerce-checkout button[name="woocommerce_checkout_update_totals"] {
     @apply inline-flex min-h-12 w-full items-center justify-center rounded bg-ink px-5 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition hover:bg-ink/90 disabled:cursor-wait disabled:opacity-60;
   }
+
+  .woocommerce-order-details table,
+  .woocommerce-customer-details table {
+    @apply w-full border-collapse text-[13px];
+  }
+
+  .woocommerce-order-details thead {
+    @apply border-b border-ink/10 text-left text-[11px] uppercase tracking-[0.1em] text-ink/55;
+  }
+
+  .woocommerce-order-details th,
+  .woocommerce-order-details td {
+    @apply px-2 py-3 text-left align-top;
+  }
+
+  .woocommerce-order-details tbody tr,
+  .woocommerce-order-details tfoot tr {
+    @apply border-b border-ink/10;
+  }
+
+  .woocommerce-order-details tfoot th {
+    @apply font-normal text-ink/65;
+  }
+
+  .woocommerce-order-details tfoot tr:last-child {
+    @apply border-b-0 text-[15px] font-semibold text-ink;
+  }
+
+  .woocommerce-order-details .product-quantity {
+    @apply ml-1 font-medium text-ink/70;
+  }
+
+  .woocommerce-order-details dl,
+  .woocommerce-customer-details dl {
+    @apply mt-1 grid grid-cols-[auto_1fr] gap-x-2 text-[11px] leading-relaxed text-ink/60;
+  }
+
+  .woocommerce-order-details dt,
+  .woocommerce-customer-details dt {
+    @apply font-medium;
+  }
+
+  .woocommerce-order-details dd,
+  .woocommerce-customer-details dd {
+    @apply m-0;
+  }
+
+  .woocommerce-customer-details address {
+    @apply text-[13px] not-italic leading-relaxed text-ink/70;
+  }
+
+  .woocommerce-customer-details .woocommerce-columns--addresses {
+    @apply grid gap-6 md:grid-cols-2;
+  }
+
+  .woocommerce-thankyou-order-failed-actions .button {
+    @apply inline-flex min-h-11 items-center justify-center px-5 text-[11px] uppercase tracking-[0.12em];
+  }
 }

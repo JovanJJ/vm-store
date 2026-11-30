@@ -6,7 +6,7 @@
 - **M2 — Global cart drawer: implemented.**
 - **M3 — Native Cart page: implemented.**
 - **M4 — Checkout page and Cash on Delivery: implemented.**
-- M5 remains pending. Do not begin another milestone until requested.
+- **M5 — Order confirmation presentation: implemented.** Live end-to-end and notification verification remains pending because the local WordPress runtime is unavailable in this environment.
 
 ## Architecture and implementation
 
@@ -27,6 +27,12 @@
 - `inc/checkout.php` keeps guest checkout available, defaults empty billing/shipping country values to Serbia (`RS`), limits storefront allowed countries to Serbia, localizes native billing/shipping/order fields, and exposes only WooCommerce's native `cod` gateway on the storefront. It changes the `cod` gateway title/description and native order button text using WooCommerce filters.
 - `woocommerce/checkout/form-billing.php` and `form-shipping.php` retain native checkout field rendering/hooks with Serbian section titles. `woocommerce/checkout/review-order.php` is the installed WooCommerce 11.2.2 template with Serbian product/subtotal/total headings; cart item names, variation data, quantities, shipping methods, taxes, fees, totals, and review hooks remain WooCommerce generated.
 - Cash on Delivery order status/payment handling is not overridden. WooCommerce's native COD gateway creates unpaid COD orders and handles standard validation and order processing.
+- The order-received shortcode continues to validate the order ID against the supplied WooCommerce order key and runs WooCommerce's known-customer and guest email-verification checks before loading the thank-you template. Theme confirmation templates do not retrieve orders independently.
+- `woocommerce/checkout/thankyou.php` preserves failed-order handling, `woocommerce_before_thankyou`, payment-specific and general `woocommerce_thankyou` actions. It displays the confirmation, order number/date, total, payment method, COD amount due to the courier, payment instruction, and a continue-shopping link.
+- `woocommerce/checkout/order-received.php` provides a Serbian success or generic unavailable message without exposing order details when WooCommerce passes no authorized order.
+- The standard `woocommerce_thankyou` action continues to render the order details table. `woocommerce/order/order-details.php` preserves order item hooks, variation metadata, quantities, purchase notes, totals and action rows while localizing standard total labels. `woocommerce/order/order-details-customer.php` preserves WooCommerce's customer-detail visibility check and displays billing/shipping details only on the authorized order view.
+- `woocommerce/checkout/form-verify-email.php` preserves WooCommerce's verification field names, action URL and nonce while localizing the guest verification form.
+- No email templates, order creation code, payment status logic, or notification hooks were replaced. WooCommerce's native customer/admin notification behavior remains responsible for sending order email.
 
 ## Data flow and integration
 
@@ -62,16 +68,23 @@ There is no JavaScript cart copy, localStorage cart, custom session store, or cu
 - `woocommerce/checkout/form-billing.php` — native billing fields and optional account flow with Serbian section copy.
 - `woocommerce/checkout/form-shipping.php` — native shipping fields and order notes with Serbian copy.
 - `woocommerce/checkout/review-order.php` — installed WooCommerce 11.2.2 native cart review/totals template with Serbian headings.
+- `woocommerce/checkout/thankyou.php` — installed WooCommerce 11.2.0 thank-you template override with Serbian order summary and preserved thank-you hooks.
+- `woocommerce/checkout/order-received.php` — safe Serbian received/unavailable message.
+- `woocommerce/checkout/form-verify-email.php` — Serbian guest email verification while preserving the WooCommerce nonce and submitted field contract.
+- `woocommerce/order/order-details.php` — installed WooCommerce 10.9.0 order item/totals template override; keeps native item meta and hooks.
+- `woocommerce/order/order-details-customer.php` — installed WooCommerce 8.7.0 authorized customer address details with Serbian headings.
 - `src/tailwind.css` and generated `css/tailwind.css` — checkout columns, form controls, order summary, payment, terms, and submit button styling.
+- `src/tailwind.css` and generated `css/tailwind.css` — order confirmation, order totals, variation metadata, and delivery detail styling.
 
 ## Verification
 
 - `npm run lint:js -- --no-fix` — passed.
 - `npm run build:css` — passed; Tailwind generated `css/tailwind.css`.
 - `git diff --check` — passed.
-- PHP syntax checks and live WordPress/WooCommerce/browser interaction could not run because this environment has no PHP executable or connected runtime. Checkout field validation, guest order creation, COD unpaid status, shipping/tax calculation, terms acceptance, payment notifications, and responsive behavior remain to be verified on the site.
+- PHP syntax checks could not run because no Linux PHP executable is available; the Local Windows PHP executable also cannot run through this WSL session. The local host `fishing-store.local` does not resolve here, so no browser or WordPress/WooCommerce workflow could be exercised.
+- Source inspection confirmed that WooCommerce's order-key and guest email-verification checks precede the theme confirmation templates and that native thank-you/email hooks remain connected. This is not a live purchase or email-delivery test.
+- Still required on the local site: execute the full product-to-COD order workflow, verify authorized order details and COD unpaid status in Admin, confirm customer/admin emails, and exercise invalid order keys, failed checkout/order states, guest email verification, and responsive layouts.
 
 ## Known limits and next steps
 
-- Verify M1 through M4 on the live store, including variation and cart synchronization, shipping calculations, coupon handling, guest checkout, required-field errors, COD payment selection, terms acceptance, resulting unpaid order status, and customer/admin emails. Confirm the assigned WordPress Checkout page contains `[woocommerce_checkout]`, the Cart/Checkout pages are selected in WooCommerce settings, COD is enabled, and a Serbia shipping zone is configured.
-- **M5 — Order confirmation and end-to-end testing** is the next milestone.
+- Run the pending M1–M5 end-to-end tests on the reachable Local WordPress site. Confirm Cart/Checkout page assignments, `[woocommerce_cart]` and `[woocommerce_checkout]` shortcodes, COD enablement, and a Serbia shipping zone first; then verify cart persistence, guest checkout, COD order status/details, protected order-received access, and customer/admin email delivery.
