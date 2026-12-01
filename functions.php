@@ -164,8 +164,9 @@ function fishing_store_scripts()
 	$is_checkout_view = function_exists('is_checkout') && is_checkout();
 	$is_cart_view = function_exists('is_cart') && is_cart();
 	$is_club_tees_view = is_page('klupske-majice');
+	$is_tailwind_landing_view = is_page(array('klupske-majice', 'kontakt', 'o-nama'));
 
-	if (! is_front_page() && ! $is_product_view && ! $is_checkout_view && ! $is_cart_view && ! $is_club_tees_view) {
+	if (! is_front_page() && ! $is_product_view && ! $is_checkout_view && ! $is_cart_view && ! $is_tailwind_landing_view) {
 		wp_enqueue_style('fishing-store-style', get_stylesheet_uri(), array(), _S_VERSION);
 		wp_style_add_data('fishing-store-style', 'rtl', 'replace');
 	}
@@ -256,7 +257,7 @@ function fishing_store_scripts()
 add_action('wp_enqueue_scripts', 'fishing_store_scripts');
 
 /**
- * Keep custom product, cart, and checkout layouts free of conflicting default styles.
+ * Keep custom product, cart, checkout, and Tailwind landing layouts free of conflicting default styles.
  *
  * These templates use Tailwind for their layout, so WooCommerce's default
  * stylesheets would conflict with the custom utility classes.
@@ -265,8 +266,8 @@ function fishing_store_dequeue_product_archive_styles()
 {
 	$is_checkout_view = function_exists('is_checkout') && is_checkout();
 	$is_cart_view = function_exists('is_cart') && is_cart();
-	$is_club_tees_view = is_page('klupske-majice');
-	if (! fishing_store_is_product_view() && ! $is_checkout_view && ! $is_cart_view && ! $is_club_tees_view) {
+	$is_tailwind_landing_view = is_page(array('klupske-majice', 'kontakt', 'o-nama'));
+	if (! fishing_store_is_product_view() && ! $is_checkout_view && ! $is_cart_view && ! $is_tailwind_landing_view) {
 		return;
 	}
 

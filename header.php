@@ -41,6 +41,12 @@ $nav_bar_height = $is_overlay ? 'h-16 lg:h-[92px]' : 'h-[60px] lg:h-[59px]';
 $home_url = home_url( '/' );
 $club_tees_page = get_page_by_path( 'klupske-majice' );
 $club_tees_url  = $club_tees_page ? get_permalink( $club_tees_page ) : home_url( '/klupske-majice/' );
+$contact_page   = get_page_by_path( 'kontakt' );
+$contact_url    = $contact_page ? get_permalink( $contact_page ) : home_url( '/kontakt/' );
+$about_page     = get_page_by_path( 'o-nama' );
+$about_url      = $about_page ? get_permalink( $about_page ) : home_url( '/o-nama/' );
+$is_contact_page = is_page( 'kontakt' );
+$is_about_page   = is_page( 'o-nama' );
 
 $header_images   = get_template_directory_uri() . '/themes/images';
 $clothing_images = array(
@@ -158,7 +164,8 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 		}
 		.nav-link-underline:hover::after,
 		.nav-link-underline:focus-visible::after,
-		.nav-link-underline[aria-expanded="true"]::after {
+		.nav-link-underline[aria-expanded="true"]::after,
+		.nav-link-underline[aria-current="page"]::after {
 			transform: scaleX(1);
 		}
 	</style>
@@ -275,7 +282,7 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 						<a href="#" aria-label="TikTok"><svg class="h-3.5 w-3.5"><use href="#i-tiktok"/></svg></a>
 					</div>
 					<button class="flex items-center gap-1.5" aria-label="Country and currency">
-						<span>Serbia (USD $)</span>
+						<span>Srbija (RSD $)</span>
 						<svg class="h-3 w-3"><use href="#i-chevron"/></svg>
 					</button>
 				</div>
@@ -296,15 +303,12 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 				<nav class="hidden flex-1 grid-cols-[1fr_auto_1fr] items-center text-[14px] lg:grid" aria-label="Main">
 					<div class="flex items-center justify-end gap-5 pr-6">
 						<a href="<?php echo esc_url( $club_tees_url ); ?>" class="nav-link-underline">Klupske majice</a>
-						<a href="#" class="flex items-center gap-1.5">Novo <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
-						<a href="#" id="clothingMenuTrigger" class="nav-link-underline flex items-center gap-1.5" aria-expanded="false" aria-controls="clothingMenuPanel">Odeca <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
-						<a href="#">Akcija</a>
+						<a href="#" id="clothingMenuTrigger" class="nav-link-underline flex items-center gap-1.5" aria-expanded="false" aria-controls="clothingMenuPanel">Prodavnica <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
 					</div>
 					<a href="<?php echo esc_url( $home_url ); ?>" class="logo justify-self-center font-logo text-[31px] font-bold leading-none tracking-[0.02em]">IMPULSE</a>
 					<div class="flex items-center gap-7 pl-10">
-						<a href="#">The Lookbook</a>
-						<a href="#">Journal</a>
-						<a href="#" class="flex items-center gap-1.5">Theme Features <svg class="h-3 w-3"><use href="#i-chevron"/></svg></a>
+						<a href="<?php echo esc_url( $contact_url ); ?>" class="nav-link-underline" <?php echo $is_contact_page ? 'aria-current="page"' : ''; ?>>Kontakt</a>
+						<a href="<?php echo esc_url( $about_url ); ?>" class="nav-link-underline" <?php echo $is_about_page ? 'aria-current="page"' : ''; ?>>O nama</a>
 					</div>
 				</nav>
 
@@ -379,12 +383,11 @@ $clothing_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_pe
 			</div>
 			<nav class="mt-8 flex flex-col gap-5 text-[17px]" aria-label="Mobile">
 				<a href="<?php echo esc_url( $club_tees_url ); ?>" class="border-b border-black/10 pb-4">Klupske majice</a>
+				<a href="<?php echo esc_url( $contact_url ); ?>" class="border-b border-black/10 pb-4<?php echo $is_contact_page ? ' font-medium' : ''; ?>" <?php echo $is_contact_page ? 'aria-current="page"' : ''; ?>>Kontakt</a>
+				<a href="<?php echo esc_url( $about_url ); ?>" class="border-b border-black/10 pb-4<?php echo $is_about_page ? ' font-medium' : ''; ?>" <?php echo $is_about_page ? 'aria-current="page"' : ''; ?>>O nama</a>
 				<a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">New <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
 				<a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">Clothing <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
 				<a href="#" class="border-b border-black/10 pb-4">Sale</a>
-				<a href="#" class="border-b border-black/10 pb-4">The Lookbook</a>
-				<a href="#" class="border-b border-black/10 pb-4">Journal</a>
-				<a href="#" class="flex items-center justify-between border-b border-black/10 pb-4">Theme Features <svg class="h-4 w-4"><use href="#i-chevron"/></svg></a>
 			</nav>
 			<div class="mt-auto space-y-3 pt-8 text-[14px] text-ink/80">
 				<a href="#" class="block">Sustainability</a>

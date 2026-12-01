@@ -372,6 +372,13 @@ Notify the store administrator when a new inquiry is successfully received.
 
 ## M6 — Integration testing, deployment and documentation
 
+### Progress (2026-11-30)
+
+- Operational documentation is implemented in `wp-content/plugins/fishing-club-inquiries/README.md`: installation, private storage configuration, administration, notification setup, production prerequisites, backup/restore, retention/deletion, and a staging verification checklist.
+- `PROJECT_STATE.md` records the implementation and configuration requirements.
+- **Runtime acceptance remains pending.** PHP is unavailable in the current environment and the Local WordPress endpoint (`localhost:10010`) refused connections. The functional test matrix below has not been executed; do not treat M6 as fully accepted until it passes on a reachable staging/Local WordPress installation.
+- The published WordPress privacy notice could not be inspected because the site is unavailable. Confirm it covers inquiry/contact data, optional club logos, access, retention, deletion, and privacy requests before production.
+
 ### Objective
 
 Verify the complete workflow and prepare the plugin for production use.

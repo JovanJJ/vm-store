@@ -116,13 +116,16 @@ get_header();
 
 			<?php if ( 'success' === $inquiry_result ) : ?>
 				<div class="rounded border border-[#2F6B3A]/20 bg-[#F4F8F3] p-6 text-center shadow-[0_4px_18px_rgba(42,55,67,0.04)] sm:p-9" role="status" aria-live="polite">
-					<p class="text-[18px] font-medium text-[#2F6B3A]">Hvala vam na interesovanju! Vaš upit je uspešno poslat.</p>
-					<p class="mt-2 text-[14px] leading-relaxed text-ink/75">Kontaktiraćemo vas u najkraćem mogućem roku.</p>
+					<p class="text-[18px] font-medium text-[#2F6B3A]">Hvala na upitu! Kontaktiraćemo vas u najkraćem mogućem roku radi dogovora o detaljima.</p>
 				</div>
 			<?php else : ?>
 				<form class="space-y-6 rounded border border-ink/10 bg-[#F8F7F5] p-4 shadow-[0_4px_18px_rgba(42,55,67,0.04)] sm:space-y-7 sm:p-7 lg:p-9" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" enctype="multipart/form-data">
 					<input type="hidden" name="action" value="fishing_store_club_inquiry">
 					<?php wp_nonce_field( 'fishing_store_club_inquiry', 'fishing_store_club_inquiry_nonce' ); ?>
+					<div hidden aria-hidden="true">
+						<label for="club-inquiry-website">Veb-sajt</label>
+						<input id="club-inquiry-website" name="website" type="text" tabindex="-1" autocomplete="off">
+					</div>
 
 					<?php if ( $inquiry_errors ) : ?>
 						<div class="rounded border border-[#A33A2B]/20 bg-[#FBF3F1] p-4 text-[14px] text-[#8C3025]" role="alert" aria-live="assertive">
@@ -179,8 +182,8 @@ get_header();
 						</div>
 						<div>
 							<label for="club-inquiry-logo" class="mb-2 block text-[13px] font-medium">Logo kluba <span class="text-[12px] font-normal text-ink/55">(opciono)</span></label>
-							<input id="club-inquiry-logo" name="club_logo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="block min-h-11 w-full rounded border border-ink/15 bg-white px-2 py-2 text-[13px] text-ink file:mr-3 file:rounded file:border-0 file:bg-cream file:px-3 file:py-1.5 file:text-[12px] file:text-ink">
-							<p class="mt-1.5 text-[12px] text-ink/55">JPG, PNG ili WebP, do 5 MB.</p>
+							<input id="club-inquiry-logo" name="club_logo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="block min-h-11 w-full rounded border border-ink/15 bg-white px-2 py-2 text-[13px] text-ink file:mr-3 file:rounded file:border-0 file:bg-cream file:px-3 file:py-1.5 file:text-[12px] file:text-ink">
+							<p class="mt-1.5 text-[12px] text-ink/55">JPG ili PNG, do 5 MB.</p>
 							<?php if ( $field_error( 'club_logo' ) ) : ?><p class="mt-1.5 text-[12px] text-[#A33A2B]"><?php echo esc_html( $field_error( 'club_logo' ) ); ?></p><?php endif; ?>
 						</div>
 						<div class="sm:col-span-2">
